@@ -31,13 +31,24 @@ button.act{cursor:pointer;margin-top:14px;background:var(--accent);color:#fff;bo
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
 footer{color:var(--muted);font-size:14px;padding:0 0 36px;line-height:1.6}footer a{color:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.wide{grid-column:1/-1}select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+.walletgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:16px 0}
+.wcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--soft)}
+.wname{font-weight:800}.wmeta{color:var(--muted);font-size:13px;margin-top:2px}.wbal{font-size:22px;font-weight:800;margin-top:8px}
+.mini{border:1px solid var(--line);border-radius:14px;padding:14px}.mini h3,.bankbox h3{margin:0 0 6px;font-size:16px}
+.forms{margin-top:6px}.fxrow{display:flex;gap:8px}.fxrow span{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.ledgerwrap{overflow-x:auto;margin-top:10px}.neg{color:var(--bad);font-weight:700}.pos{color:var(--good);font-weight:700}
+.bankbox{margin-top:22px;border:1px dashed var(--accent);border-radius:14px;padding:16px}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1>🏠 RentalOps Toolkit</h1>
 <p data-i="tagline">Open-source property-operations utilities for small landlords and rental operators. Everything below runs live in your browser — try it, change the numbers. Synthetic demo data only; nothing is sent anywhere.</p>
-<div class="badges"><span class="badge">Apache-2.0</span><span class="badge">No dependencies</span><span class="badge">EN · RU · UZ</span><span class="badge">v0.3.0</span></div>
+<div class="badges"><span class="badge">Apache-2.0</span><span class="badge">No dependencies</span><span class="badge">EN · RU · UZ</span><span class="badge">v0.4.0</span><span class="badge">Wallets · GBP/USD/EUR/UZS</span></div>
 <div class="lang" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button><button data-lang="ru">Русский</button><button data-lang="uz">O‘zbek</button>
 </div>
@@ -103,12 +114,108 @@ not-a-date,Demo Tenant B,-50
 <div class="result" id="csvOut"></div>
 </section>
 
+
+<section class="card wide" id="walletsCard">
+<h2 data-w="title">👛 Wallets &amp; multi-currency</h2>
+<p class="sub" data-w="sub">Cash, bank and card wallets in GBP/USD/EUR/UZS. Add income/expenses by payment method, transfer between wallets with FX + fee, and import a bank-statement CSV. Synthetic demo data, stored only in your browser.</p>
+
+<div class="row3">
+<div><label data-w="base">Base currency (totals)</label>
+<select id="baseCur"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
+<div><label data-w="fxNote">Demo FX: units per £1 (editable)</label>
+<div class="fxrow">
+<span>$<input id="fxUSD" type="number" step="0.01" value="1.27"></span>
+<span>€<input id="fxEUR" type="number" step="0.01" value="1.17"></span>
+<span>so‘m<input id="fxUZS" type="number" step="10" value="16200"></span>
+</div></div>
+<div><label data-w="total">Total, all wallets</label><div class="big" id="walletTotal">—</div></div>
+</div>
+
+<div id="walletCards" class="walletgrid"></div>
+
+<div class="row3 forms">
+<form id="addWalletForm" class="mini">
+<h3 data-w="addWallet">➕ Add wallet</h3>
+<label data-w="wName">Name</label><input id="nwName" required placeholder="Demo EUR Bank">
+<div class="row">
+<div><label data-w="wType">Type</label><select id="nwType"><option value="bank">Bank</option><option value="cash">Cash</option><option value="card">Card</option><option value="ewallet">E-wallet</option><option value="other">Other</option></select></div>
+<div><label data-w="wCur">Currency</label><select id="nwCur"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
+</div>
+<label data-w="openingBal">Opening balance</label><input id="nwOpening" type="number" step="0.01" value="0">
+<button class="act" type="submit" data-w="addWalletBtn">Add wallet</button>
+</form>
+
+<form id="addMovForm" class="mini">
+<h3 data-w="addMov">🧾 Income / expense</h3>
+<label data-w="wallet">Wallet</label><select id="mvWallet"></select>
+<div class="row">
+<div><label data-w="kind">Kind</label><select id="mvKind"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+<div><label data-w="method">Payment method</label><select id="mvMethod"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
+</div>
+<div class="row">
+<div><label data-w="amount">Amount</label><input id="mvAmount" type="number" step="0.01" min="0" value="100" required></div>
+<div><label data-w="date">Date</label><input id="mvDate" type="date" value="2027-01-16"></div>
+</div>
+<label data-w="desc">Description</label><input id="mvDesc" placeholder="Demo rent / repair">
+<button class="act" type="submit" data-w="addMovBtn">Record movement</button>
+</form>
+
+<form id="transferForm" class="mini">
+<h3 data-w="transfer">🔁 Transfer between wallets</h3>
+<div class="row">
+<div><label data-w="from">From</label><select id="trFrom"></select></div>
+<div><label data-w="to">To</label><select id="trTo"></select></div>
+</div>
+<div class="row">
+<div><label data-w="amount">Amount (source currency)</label><input id="trAmount" type="number" step="0.01" min="0" value="100" required></div>
+<div><label data-w="fee">Fee (source currency)</label><input id="trFee" type="number" step="0.01" min="0" value="0"></div>
+</div>
+<div class="row">
+<div><label data-w="fxRate">FX rate (dest. per 1 source)</label><input id="trFx" type="number" step="any" min="0" value="1"></div>
+<div><label data-w="method">Payment method</label><select id="trMethod"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="other">Other</option></select></div>
+</div>
+<p class="note" id="trPreview"></p>
+<button class="act" type="submit" data-w="transferBtn">Transfer</button>
+</form>
+</div>
+<p class="note" id="walletMsg" role="status"></p>
+
+<h3 data-w="ledger">📒 Movement ledger</h3>
+<div class="row3">
+<div><label data-w="fWallet">Wallet</label><select id="fWallet"><option value="">All</option></select></div>
+<div><label data-w="fMethod">Method</label><select id="fMethod"><option value="">All</option><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
+<div><label data-w="fSearch">Search</label><input id="fSearch" placeholder="rent, repair…"></div>
+</div>
+<div class="ledgerwrap"><table id="ledgerTable"></table></div>
+
+<div class="bankbox">
+<h3 data-w="bankTitle">🏦 Online banking link (simulated)</h3>
+<p class="sub" data-w="bankSub">Demo only — no real bank login, no credentials requested, nothing is linked. A production link uses Open Banking consent at your bank via a regulated provider (TrueLayer, Plaid, GoCardless…); the app never sees your bank password.</p>
+<div class="row3">
+<div><label data-w="bankName">Bank (demo)</label><select id="bankName"><option>Demo Bank UK</option><option>Demo Bank UZ</option><option>Demo Neobank</option></select></div>
+<div><label data-w="bankWallet">Sync into wallet</label><select id="bankWallet"></select></div>
+<div><label>&nbsp;</label><button class="act" id="connectBank" type="button" data-w="connect">Connect (simulated)</button></div>
+</div>
+<div id="bankSteps" class="result" hidden></div>
+<label data-w="stmtLabel">…or import a bank-statement CSV you exported yourself (date,description,amount)</label>
+<textarea id="stmtCsv">date,description,amount,balance
+2027-01-03,Demo rent January,1200.00,5450.00
+05/01/2027,Demo repair,-150.50,5299.50
+2027-01-07,Demo cleaning,-60.00,5239.50</textarea>
+<button class="act" id="importStmt" type="button" data-w="importBtn">Import into selected wallet</button>
+<p class="note" id="stmtMsg" role="status"></p>
+</div>
+
+<button class="act ghost" id="resetWallets" type="button" data-w="reset">Reset demo wallets</button>
+</section>
+
 </div></main>
 
 <footer class="wrap">
 <span data-i="foot">Free and open source (Apache-2.0), maintained by Scale / Rental ERP. The commercial Rental ERP system is separate.</span><br>
 <a href="https://github.com/muzaffarr-uk/rentalops-toolkit">GitHub repository</a> ·
 <a href="https://github.com/muzaffarr-uk/rentalops-toolkit/blob/main/docs/expense-reconciliation.md">Expense guide</a> ·
+<a href="https://github.com/muzaffarr-uk/rentalops-toolkit/blob/main/docs/wallets-banking.md">Wallets &amp; banking guide</a> ·
 <a href="https://github.com/muzaffarr-uk/rentalops-toolkit/tree/main/templates">CSV templates</a>
 </footer>
 
@@ -180,6 +287,151 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 ['rent','months','paid','start','term','opening','csv'].forEach(id=>$(id).addEventListener('input',calc));
 $('addExp').addEventListener('click',()=>{expenses.push({date:new Date().toISOString().slice(0,10),category:'Repairs',amount:25});renderExpRows();calc()});
 renderExpRows();calc();
+
+// ---- Wallets & multi-currency (mirrors src/wallets.js; synthetic data only) ----
+const W_I18N={
+en:{title:'👛 Wallets & multi-currency',sub:'Cash, bank and card wallets in GBP/USD/EUR/UZS. Add income/expenses by payment method, transfer between wallets with FX + fee, and import a bank-statement CSV. Synthetic demo data, stored only in your browser.',base:'Base currency (totals)',fxNote:'Demo FX: units per £1 (editable)',total:'Total, all wallets',addWallet:'➕ Add wallet',wName:'Name',wType:'Type',wCur:'Currency',openingBal:'Opening balance',addWalletBtn:'Add wallet',addMov:'🧾 Income / expense',wallet:'Wallet',kind:'Kind',method:'Payment method',amount:'Amount',date:'Date',desc:'Description',addMovBtn:'Record movement',transfer:'🔁 Transfer between wallets',from:'From',to:'To',fee:'Fee (source currency)',fxRate:'FX rate (dest. per 1 source)',transferBtn:'Transfer',ledger:'📒 Movement ledger',fWallet:'Wallet',fMethod:'Method',fSearch:'Search',bankTitle:'🏦 Online banking link (simulated)',bankSub:'Demo only — no real bank login, no credentials requested, nothing is linked. A production link uses Open Banking consent at your bank via a regulated provider (TrueLayer, Plaid, GoCardless…); the app never sees your bank password.',bankName:'Bank (demo)',bankWallet:'Sync into wallet',connect:'Connect (simulated)',stmtLabel:'…or import a bank-statement CSV you exported yourself (date,description,amount)',importBtn:'Import into selected wallet',reset:'Reset demo wallets',balance:'Balance',inBase:'in base',all:'All',hDate:'Date',hWallet:'Wallet',hType:'Type',hMethod:'Method',hDesc:'Description',hAmount:'Amount',noMov:'No movements match.',added:'Wallet added.',recorded:'Movement recorded.',transferred:'Transfer recorded on both wallets.',sameWallet:'Pick two different wallets.',needFx:'Enter a positive FX rate.',bankSteps:'Simulated consent flow: 1) redirect to bank → 2) you approve at the bank (OAuth) → 3) provider returns read-only token → 4) balances & movements sync into the wallet, de-duplicated. Nothing was linked in this demo.',imported:'Imported',skipped:'duplicates skipped',rowErr:'row errors',types:{cash:'Cash',bank:'Bank',card:'Card',ewallet:'E-wallet',other:'Other'},methods:{cash:'Cash',bank_transfer:'Bank transfer',card:'Card',direct_debit:'Direct debit',other:'Other'},kinds:{income:'Income',expense:'Expense',transfer_in:'Transfer in',transfer_out:'Transfer out',fee:'Fee',adjustment:'Adjustment'}},
+ru:{title:'👛 Кошельки и мультивалютность',sub:'Наличные, банковские и карточные кошельки в GBP/USD/EUR/UZS. Доходы/расходы по способу оплаты, переводы между кошельками с курсом и комиссией, импорт выписки CSV. Только синтетические данные, хранятся в вашем браузере.',base:'Базовая валюта (итоги)',fxNote:'Демо-курс: единиц за £1 (меняется)',total:'Итого по всем кошелькам',addWallet:'➕ Добавить кошелёк',wName:'Название',wType:'Тип',wCur:'Валюта',openingBal:'Начальный баланс',addWalletBtn:'Добавить кошелёк',addMov:'🧾 Доход / расход',wallet:'Кошелёк',kind:'Вид',method:'Способ оплаты',amount:'Сумма',date:'Дата',desc:'Описание',addMovBtn:'Записать движение',transfer:'🔁 Перевод между кошельками',from:'Откуда',to:'Куда',fee:'Комиссия (валюта источника)',fxRate:'Курс (валюта получателя за 1 источника)',transferBtn:'Перевести',ledger:'📒 Журнал движений',fWallet:'Кошелёк',fMethod:'Способ',fSearch:'Поиск',bankTitle:'🏦 Подключение онлайн-банка (симуляция)',bankSub:'Только демо — без реального входа в банк, без паролей, ничего не подключается. В проде — согласие Open Banking в вашем банке через регулируемого провайдера (TrueLayer, Plaid, GoCardless…); приложение не видит пароль от банка.',bankName:'Банк (демо)',bankWallet:'Синхронизировать в кошелёк',connect:'Подключить (симуляция)',stmtLabel:'…или импортируйте CSV-выписку, которую вы сами выгрузили (date,description,amount)',importBtn:'Импортировать в выбранный кошелёк',reset:'Сбросить демо-кошельки',balance:'Баланс',inBase:'в базовой',all:'Все',hDate:'Дата',hWallet:'Кошелёк',hType:'Вид',hMethod:'Способ',hDesc:'Описание',hAmount:'Сумма',noMov:'Нет движений по фильтру.',added:'Кошелёк добавлен.',recorded:'Движение записано.',transferred:'Перевод записан на обоих кошельках.',sameWallet:'Выберите два разных кошелька.',needFx:'Введите положительный курс.',bankSteps:'Симуляция согласия: 1) переход в банк → 2) вы подтверждаете в банке (OAuth) → 3) провайдер даёт токен только на чтение → 4) балансы и движения синхронизируются в кошелёк без дублей. В этом демо ничего не подключено.',imported:'Импортировано',skipped:'дублей пропущено',rowErr:'ошибок в строках',types:{cash:'Наличные',bank:'Банк',card:'Карта',ewallet:'Эл. кошелёк',other:'Прочее'},methods:{cash:'Наличные',bank_transfer:'Банковский перевод',card:'Карта',direct_debit:'Прямое списание',other:'Прочее'},kinds:{income:'Доход',expense:'Расход',transfer_in:'Перевод входящий',transfer_out:'Перевод исходящий',fee:'Комиссия',adjustment:'Корректировка'}},
+uz:{title:'👛 Hamyonlar va ko‘p valyuta',sub:'GBP/USD/EUR/UZS da naqd, bank va karta hamyonlari. To‘lov usuli bo‘yicha kirim/chiqim, kurs va komissiya bilan hamyonlararo o‘tkazma, bank ko‘chirmasi CSV importi. Faqat sintetik ma’lumotlar, brauzeringizda saqlanadi.',base:'Asosiy valyuta (jami)',fxNote:'Demo kurs: £1 uchun birlik (o‘zgaradi)',total:'Barcha hamyonlar jami',addWallet:'➕ Hamyon qo‘shish',wName:'Nomi',wType:'Turi',wCur:'Valyuta',openingBal:'Boshlang‘ich balans',addWalletBtn:'Hamyon qo‘shish',addMov:'🧾 Kirim / chiqim',wallet:'Hamyon',kind:'Turi',method:'To‘lov usuli',amount:'Summa',date:'Sana',desc:'Tavsif',addMovBtn:'Harakatni yozish',transfer:'🔁 Hamyonlararo o‘tkazma',from:'Qayerdan',to:'Qayerga',fee:'Komissiya (manba valyutasi)',fxRate:'Kurs (1 manba uchun qabul valyutasi)',transferBtn:'O‘tkazish',ledger:'📒 Harakatlar jurnali',fWallet:'Hamyon',fMethod:'Usul',fSearch:'Qidiruv',bankTitle:'🏦 Onlayn banking ulash (simulyatsiya)',bankSub:'Faqat demo — haqiqiy bank kirishi yo‘q, parol so‘ralmaydi, hech narsa ulanmaydi. Ishlab chiqarishda — bankingizda Open Banking roziligi, tartibga solingan provayder orqali (TrueLayer, Plaid, GoCardless…); ilova bank parolini ko‘rmaydi.',bankName:'Bank (demo)',bankWallet:'Hamyoniga sinxronlash',connect:'Ulash (simulyatsiya)',stmtLabel:'…yoki o‘zingiz yuklagan bank ko‘chirmasi CSV sini import qiling (date,description,amount)',importBtn:'Tanlangan hamyoniga import',reset:'Demo hamyonlarni tiklash',balance:'Balans',inBase:'asosiyda',all:'Hammasi',hDate:'Sana',hWallet:'Hamyon',hType:'Turi',hMethod:'Usul',hDesc:'Tavsif',hAmount:'Summa',noMov:'Filtrga mos harakat yo‘q.',added:'Hamyon qo‘shildi.',recorded:'Harakat yozildi.',transferred:'O‘tkazma ikkala hamyoniga yozildi.',sameWallet:'Ikki xil hamyon tanlang.',needFx:'Musbat kurs kiriting.',bankSteps:'Rozilik simulyatsiyasi: 1) bankka o‘tish → 2) bankda tasdiqlaysiz (OAuth) → 3) provayder faqat o‘qish tokeni beradi → 4) balans va harakatlar dublikatlarsiz sinxronlanadi. Bu demoda hech narsa ulanmadi.',imported:'Import qilindi',skipped:'dublikat o‘tkazildi',rowErr:'qator xatosi',types:{cash:'Naqd',bank:'Bank',card:'Karta',ewallet:'Elektron hamyon',other:'Boshqa'},methods:{cash:'Naqd',bank_transfer:'Bank o‘tkazmasi',card:'Karta',direct_debit:'To‘g‘ridan-to‘g‘ri yechish',other:'Boshqa'},kinds:{income:'Kirim',expense:'Chiqim',transfer_in:'Kiruvchi o‘tkazma',transfer_out:'Chiquvchi o‘tkazma',fee:'Komissiya',adjustment:'Tuzatish'}}
+};
+const wt=()=>W_I18N[lang]||W_I18N.en;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEC={GBP:2,USD:2,EUR:2,UZS:0};
+const rMoney=(v,cur)=>{const f=10**(DEC[cur]??2);return Math.round((Number(v)+Number.EPSILON)*f)/f};
+const fmtCur=(v,cur)=>new Intl.NumberFormat(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'uz-UZ',{style:'currency',currency:cur}).format(v||0);
+let wseq=0;const wid=p=>p+'_'+Date.now().toString(36)+(++wseq);
+function seedWallets(){return{
+ wallets:[
+  {id:'w_gbp_bank',name:'Demo GBP Bank',type:'bank',currency:'GBP',openingBalance:4250},
+  {id:'w_gbp_cash',name:'Demo GBP Cash',type:'cash',currency:'GBP',openingBalance:320},
+  {id:'w_usd_bank',name:'Demo USD Bank',type:'bank',currency:'USD',openingBalance:1800},
+  {id:'w_eur_card',name:'Demo EUR Card',type:'card',currency:'EUR',openingBalance:950},
+  {id:'w_uzs_cash',name:'Demo UZS Cash',type:'cash',currency:'UZS',openingBalance:12500000}],
+ movements:[
+  {id:'m1',walletId:'w_gbp_bank',date:'2027-01-03',type:'income',amount:1200,currency:'GBP',method:'bank_transfer',category:'Rent',description:'Demo rent January',source:'manual'},
+  {id:'m2',walletId:'w_gbp_bank',date:'2027-01-05',type:'expense',amount:-150.5,currency:'GBP',method:'card',category:'Repairs',description:'Demo repair',source:'manual'},
+  {id:'m3',walletId:'w_gbp_cash',date:'2027-01-07',type:'expense',amount:-60,currency:'GBP',method:'cash',category:'Cleaning',description:'Demo cleaning',source:'manual'},
+  {id:'m4',walletId:'w_usd_bank',date:'2027-01-09',type:'income',amount:400,currency:'USD',method:'bank_transfer',category:'Rent',description:'Demo USD rent part',source:'manual'},
+  {id:'m5',walletId:'w_uzs_cash',date:'2027-01-11',type:'expense',amount:-850000,currency:'UZS',method:'cash',category:'Utilities',description:'Demo utilities',source:'manual'}]}}
+let wstate;
+try{wstate=JSON.parse(localStorage.getItem('rentalops-wallets-v1'))||seedWallets()}catch{wstate=seedWallets()}
+if(!wstate.wallets||!wstate.movements)wstate=seedWallets();
+function saveWallets(){try{localStorage.setItem('rentalops-wallets-v1',JSON.stringify(wstate))}catch{}}
+const fxRates=()=>({GBP:1,USD:Number($('fxUSD').value)||0,EUR:Number($('fxEUR').value)||0,UZS:Number($('fxUZS').value)||0});
+const convert=(amt,from,to)=>from===to?rMoney(amt,to):rMoney(amt/fxRates()[from]*fxRates()[to],to);
+const wBalance=w=>rMoney(w.openingBalance+wstate.movements.filter(m=>m.walletId===w.id).reduce((s,m)=>s+m.amount,0),w.currency);
+const walletById=id=>wstate.wallets.find(w=>w.id===id);
+function fillWalletSelect(el,keepAll){
+ const cur=el.value;
+ el.innerHTML=(keepAll?'<option value="">'+esc(wt().all)+'</option>':'')+wstate.wallets.map(w=>'<option value="'+w.id+'">'+esc(w.name)+' ('+w.currency+')</option>').join('');
+ if([...el.options].some(o=>o.value===cur))el.value=cur;
+}
+function renderWallets(){
+ document.querySelectorAll('[data-w]').forEach(el=>{const k=el.dataset.w;if(wt()[k])el.textContent=wt()[k]});
+ const base=$('baseCur').value;
+ let total=0;
+ $('walletCards').innerHTML=wstate.wallets.map(w=>{
+  const bal=wBalance(w);const inBase=convert(bal,w.currency,base);total+=inBase;
+  const icon={cash:'💵',bank:'🏦',card:'💳',ewallet:'📱',other:'👛'}[w.type]||'👛';
+  return '<div class="wcard"><div class="wname">'+icon+' '+esc(w.name)+'</div><div class="wmeta">'+esc(wt().types[w.type]||w.type)+' · '+w.currency+'</div><div class="wbal">'+fmtCur(bal,w.currency)+'</div><div class="wmeta">≈ '+fmtCur(inBase,base)+' '+esc(wt().inBase)+'</div></div>';
+ }).join('');
+ $('walletTotal').textContent=fmtCur(rMoney(total,base),base);
+ ['mvWallet','trFrom','trTo','bankWallet'].forEach(id=>fillWalletSelect($(id),false));
+ fillWalletSelect($('fWallet'),true);
+ if($('trFrom').value===$('trTo').value&&wstate.wallets.length>1)$('trTo').value=wstate.wallets.find(w=>w.id!==$('trFrom').value).id;
+ renderLedger();updateTrPreview();
+}
+function renderLedger(){
+ const fw=$('fWallet').value,fm=$('fMethod').value,q=$('fSearch').value.toLowerCase();
+ const rows=wstate.movements.filter(m=>(!fw||m.walletId===fw)&&(!fm||m.method===fm)&&(!q||(m.description+' '+m.category).toLowerCase().includes(q)))
+  .slice().sort((a,b)=>b.date.localeCompare(a.date));
+ const t=wt();
+ $('ledgerTable').innerHTML='<tr><th>'+t.hDate+'</th><th>'+t.hWallet+'</th><th>'+t.hType+'</th><th>'+t.hMethod+'</th><th>'+t.hDesc+'</th><th>'+t.hAmount+'</th></tr>'+
+  (rows.length?rows.map(m=>'<tr><td>'+m.date+'</td><td>'+esc(walletById(m.walletId)?.name||m.walletId)+'</td><td>'+esc(t.kinds[m.type]||m.type)+'</td><td>'+esc(t.methods[m.method]||m.method)+'</td><td>'+esc(m.description||m.category)+'</td><td class="'+(m.amount<0?'neg':'pos')+'">'+fmtCur(m.amount,m.currency)+'</td></tr>').join('')
+  :'<tr><td colspan="6">'+t.noMov+'</td></tr>');
+}
+function suggestedFx(){
+ const f=walletById($('trFrom').value),t2=walletById($('trTo').value);
+ if(!f||!t2)return 1;
+ if(f.currency===t2.currency)return 1;
+ return fxRates()[t2.currency]/fxRates()[f.currency];
+}
+function updateTrPreview(){
+ const f=walletById($('trFrom').value),t2=walletById($('trTo').value);
+ if(!f||!t2){$('trPreview').textContent='';return}
+ const amt=Math.abs(Number($('trAmount').value)||0),fee=Math.abs(Number($('trFee').value)||0),fx=Number($('trFx').value)||0;
+ $('trPreview').textContent='−'+fmtCur(rMoney(amt+fee,f.currency),f.currency)+' → +'+fmtCur(rMoney(amt*fx,t2.currency),t2.currency);
+}
+function syncTrFx(){$('trFx').value=Number(suggestedFx().toPrecision(8));updateTrPreview()}
+function addMovement(m){wstate.movements.push(Object.assign({id:wid('mov'),source:'manual'},m))}
+$('addWalletForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('nwName').value.trim();if(!name)return;
+ wstate.wallets.push({id:wid('wallet'),name,type:$('nwType').value,currency:$('nwCur').value,openingBalance:rMoney(Number($('nwOpening').value)||0,$('nwCur').value)});
+ $('nwName').value='';saveWallets();renderWallets();$('walletMsg').textContent=wt().added;
+});
+$('addMovForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const w=walletById($('mvWallet').value);if(!w)return;
+ const amt=Math.abs(Number($('mvAmount').value)||0);if(!amt)return;
+ const kind=$('mvKind').value;
+ addMovement({walletId:w.id,date:$('mvDate').value||new Date().toISOString().slice(0,10),type:kind,amount:rMoney(kind==='expense'?-amt:amt,w.currency),currency:w.currency,method:$('mvMethod').value,category:'',description:$('mvDesc').value.trim()});
+ saveWallets();renderWallets();$('walletMsg').textContent=wt().recorded;
+});
+$('transferForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=walletById($('trFrom').value),t2=walletById($('trTo').value);
+ if(!f||!t2||f.id===t2.id){$('walletMsg').textContent=wt().sameWallet;return}
+ const amt=Math.abs(Number($('trAmount').value)||0),fee=Math.abs(Number($('trFee').value)||0);
+ let fx=Number($('trFx').value);
+ if(f.currency===t2.currency)fx=1;
+ if(!amt||!(fx>0)){$('walletMsg').textContent=wt().needFx;return}
+ const date=new Date().toISOString().slice(0,10),method=$('trMethod').value,note='Transfer '+f.name+' → '+t2.name;
+ addMovement({walletId:f.id,date,type:'transfer_out',amount:rMoney(-amt,f.currency),currency:f.currency,method,category:'Transfer',description:note,counterpartyWalletId:t2.id,fxRate:fx});
+ if(fee>0)addMovement({walletId:f.id,date,type:'fee',amount:rMoney(-fee,f.currency),currency:f.currency,method,category:'Transfer fee',description:note,counterpartyWalletId:t2.id,fxRate:fx});
+ addMovement({walletId:t2.id,date,type:'transfer_in',amount:rMoney(amt*fx,t2.currency),currency:t2.currency,method,category:'Transfer',description:note,counterpartyWalletId:f.id,fxRate:fx});
+ saveWallets();renderWallets();$('walletMsg').textContent=wt().transferred;
+});
+['trFrom','trTo'].forEach(id=>$(id).addEventListener('change',syncTrFx));
+['trAmount','trFee','trFx'].forEach(id=>$(id).addEventListener('input',updateTrPreview));
+['baseCur','fxUSD','fxEUR','fxUZS'].forEach(id=>$(id).addEventListener('input',()=>{renderWallets();syncTrFx()}));
+['fWallet','fMethod','fSearch'].forEach(id=>$(id).addEventListener('input',renderLedger));
+$('connectBank').addEventListener('click',()=>{
+ const box=$('bankSteps');box.hidden=false;
+ box.innerHTML='<b>'+esc($('bankName').value)+' → '+esc(walletById($('bankWallet').value)?.name||'')+'</b><p class="note">'+esc(wt().bankSteps)+'</p>';
+});
+function splitCsvLine(line){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}else if(ch==='"')q=false;else cur+=ch}else if(ch==='"')q=true;else if(ch===','){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(v=>v.trim())}
+$('importStmt').addEventListener('click',()=>{
+ const w=walletById($('bankWallet').value);if(!w)return;
+ const lines=$('stmtCsv').value.trim().split(/\r?\n/).filter(Boolean);
+ const head=splitCsvLine(lines[0]||'').map(h=>h.toLowerCase().replace(/\s+/g,'_'));
+ const col=(...n)=>head.findIndex(h=>n.includes(h));
+ const iD=col('date','transaction_date'),iDesc=col('description','details','narrative'),iA=col('amount','value'),iIn=col('money_in','in','credit'),iOut=col('money_out','out','debit');
+ let added=0,skipped=0,errs=0;
+ const seen=new Set(wstate.movements.map(m=>m.externalId).filter(Boolean));
+ lines.slice(1).forEach(line=>{
+  const c=splitCsvLine(line);
+  let date=(c[iD]||'').trim();
+  const uk=date.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+  if(uk)date=uk[3]+'-'+uk[2].padStart(2,'0')+'-'+uk[1].padStart(2,'0');
+  let signed=null;
+  const num=v=>{const n=Number(String(v??'').replace(/[£$€,\s]/g,''));return Number.isFinite(n)&&String(v).trim()!==''?n:null};
+  if(iA>=0)signed=num(c[iA]);
+  if(signed===null&&(iIn>=0||iOut>=0)){const inn=iIn>=0?num(c[iIn]):null,out=iOut>=0?num(c[iOut]):null;if(inn!==null||out!==null)signed=(inn||0)-Math.abs(out||0)}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||signed===null||signed===0){errs++;return}
+  const desc=iDesc>=0?c[iDesc]:'';
+  const ext='stmt:'+w.id+':'+date+':'+signed+':'+desc;
+  if(seen.has(ext)){skipped++;return}
+  seen.add(ext);added++;
+  addMovement({walletId:w.id,date,type:signed>0?'income':'expense',amount:rMoney(signed,w.currency),currency:w.currency,method:'bank_transfer',category:'Bank statement',description:desc,source:'bank_statement_csv',externalId:ext});
+ });
+ saveWallets();renderWallets();
+ $('stmtMsg').textContent=wt().imported+': '+added+' · '+wt().skipped+': '+skipped+' · '+wt().rowErr+': '+errs;
+});
+$('resetWallets').addEventListener('click',()=>{wstate=seedWallets();saveWallets();renderWallets();syncTrFx()});
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(renderWallets,0)));
+renderWallets();syncTrFx();
+
 </script>
 </body>
 </html>
