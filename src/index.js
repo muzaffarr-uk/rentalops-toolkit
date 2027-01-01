@@ -20,3 +20,10 @@ export function validatePaymentRows(rows) {
   });
   return { valid: errors.length === 0, errors };
 }
+
+export function parseCsv(text) {
+  const [header, ...lines] = text.trim().split(/\r?\n/);
+  const keys = header.split(',').map(x => x.trim());
+  return lines.filter(Boolean).map(line => Object.fromEntries(line.split(',').map((v,i)=>[keys[i], v.trim()])));
+}
+export function validatePaymentCsv(text) { return validatePaymentRows(parseCsv(text)); }
