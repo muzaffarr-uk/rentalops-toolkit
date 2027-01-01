@@ -1,6 +1,6 @@
 {
   "name": "rentalops-toolkit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Rental operations command centre: arrears intelligence, multi-currency wallets, transfers and reconciliation for landlords (EN/RU/UZ)",
   "type": "module",
   "license": "Apache-2.0",
@@ -29,13 +29,19 @@
     "wallets",
     "multi-currency",
     "open-banking",
-    "bank-statement"
+    "bank-statement",
+    "landlord-software",
+    "rent-arrears",
+    "proptech",
+    "open-source",
+    "uzbekistan",
+    "rental-erp"
   ],
   "repository": {
     "type": "git",
     "url": "https://github.com/muzaffarr-uk/rentalops-toolkit.git"
   },
-  "homepage": "https://github.com/muzaffarr-uk/rentalops-toolkit",
+  "homepage": "https://muzaffarr-uk.github.io/rentalops-toolkit/",
   "bugs": {
     "url": "https://github.com/muzaffarr-uk/rentalops-toolkit/issues"
   },

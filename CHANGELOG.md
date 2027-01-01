@@ -3,6 +3,17 @@
 All notable changes to RentalOps Toolkit are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.6.0] - 2027-01-01
+### Added
+- Community growth kit: `docs/community-growth.md` (legitimate-only
+  plan, audit, cadence, seeded issues/discussions) and
+  `docs/launch-copy.md` (ready-to-post drafts; nothing posted without
+  owner approval). No fake followers/stars/comments, no spam.
+- SEO/OG/Twitter meta, canonical, JSON-LD, `sitemap.xml`, `robots.txt`,
+  social-preview asset (SVG + 1280x640 PNG) for GitHub/demo sharing.
+- Issue templates (good first issue/feature/bug), discussion template,
+  expanded CONTRIBUTING, README community CTAs.
+
 ## [0.5.0] - 2027-01-01
 ### Added
 - Professional marketing landing page in the live demo: hero, capability

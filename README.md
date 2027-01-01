@@ -138,7 +138,8 @@ Not yet published to npm — clone the repository to use it.
 
 ## Roadmap
 
-- **v0.5 (live):** money core — arrears, wallets, transfers,
+- **v0.6 (live):** community/discoverability — SEO/OG, social preview, issue/discussion templates, launch kit
+- **v0.5:** money core — arrears, wallets, transfers,
   reconciliation, CSV import, EN/RU/UZ marketing demo with previews
 - **In development:** platform layer — properties/tenants, rent
   schedules, accounts & sync, live FX, Open Banking, reports/exports,
@@ -148,5 +149,14 @@ Not yet published to npm — clone the repository to use it.
 - **v1.0:** stable schemas, migration guide, security review
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Community
+
+⭐ **Star the repo** if this helps you — it genuinely helps other
+landlords find it. 💬 **Join Discussions** (once enabled): how do you
+track cash vs bank rent today? 🐛 **Good first issues** are labelled
+and scoped for first-time contributors, RU/UZ reviewers especially
+welcome. See [community growth plan](docs/community-growth.md) and
+[launch copy](docs/launch-copy.md).
 
 Maintained by Scale / Rental ERP. Commercial Rental ERP remains separate.
