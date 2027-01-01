@@ -3,6 +3,24 @@
 All notable changes to RentalOps Toolkit are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.4.0] - 2027-01-01
+### Added
+- Multi-currency wallets (`src/wallets.js`): cash / bank / card / e-wallet
+  wallets in GBP, USD, EUR and UZS, movement ledger with cash /
+  bank-transfer / card / direct-debit payment methods, balances derived
+  from the ledger, totals converted to a base currency.
+- Cross-wallet transfers with FX rate and fee, recording transfer-out,
+  fee and transfer-in movements on both wallets.
+- Bank-statement CSV import (`parseBankStatementCsv`, `importMovements`)
+  with UK/ISO dates, money-in/out columns, row-level errors and
+  de-duplication on re-import. Template: `templates/bank-statement.csv`.
+- Simulated online-banking connection (`simulateBankConnection`) and
+  production architecture notes (`docs/wallets-banking.md`): Open Banking
+  consent via a regulated provider (TrueLayer/Plaid/GoCardless), never
+  bank credentials. Demo links nothing and asks for no login.
+- Live demo: wallets section with add-wallet, income/expense, transfer,
+  ledger filters, simulated bank connect and statement import, EN/RU/UZ.
+
 ## [0.3.0] - 2027-01-01
 ### Added
 - Live browser demo (`docs/index.html`, GitHub Pages): arrears calculator

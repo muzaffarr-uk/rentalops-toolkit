@@ -1,6 +1,6 @@
 {
   "name": "rentalops-toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Open-source property operations utilities for small landlords and rental operators",
   "type": "module",
   "license": "Apache-2.0",
@@ -25,7 +25,11 @@
     "csv",
     "petty-cash",
     "uzbek",
-    "russian"
+    "russian",
+    "wallets",
+    "multi-currency",
+    "open-banking",
+    "bank-statement"
   ],
   "repository": {
     "type": "git",
