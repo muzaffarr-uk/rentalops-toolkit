@@ -10,3 +10,11 @@ const pettyCash = reconcileExpenses([
 ], { openingBalance: 50 });
 console.log('Petty cash:', pettyCash);
 console.log('Closing balance:', formatMoney(pettyCash.closingBalance, 'GBP', 'en-GB'));
+
+import { createWallet, transferBetweenWallets, summariseWallets, parseBankStatementCsv } from '../src/index.js';
+const gbpBank = createWallet({ name: 'Demo GBP Bank', type: 'bank', currency: 'GBP', openingBalance: 1000 }).wallet;
+const usdCash = createWallet({ name: 'Demo USD Cash', type: 'cash', currency: 'USD', openingBalance: 200 }).wallet;
+const transfer = transferBetweenWallets({ fromWallet: gbpBank, toWallet: usdCash, amount: 100, fxRate: 1.27, fee: 2.5, method: 'bank_transfer', date: '2027-01-10' });
+console.log('Transfer converted:', transfer.convertedAmount, 'USD; movements:', transfer.movements.length);
+console.log('Total in GBP:', summariseWallets([gbpBank, usdCash], transfer.movements, { baseCurrency: 'GBP', fxRates: { GBP: 1, USD: 1.27 } }).totalInBase);
+console.log('Statement import:', parseBankStatementCsv('date,description,amount\n2027-01-03,Demo rent,1200', { walletId: gbpBank.id, currency: 'GBP' }).movements.length, 'movement(s)');
