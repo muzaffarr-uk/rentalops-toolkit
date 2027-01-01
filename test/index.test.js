@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calculateArrears, leaseEndDate, validatePaymentRows } from '../src/index.js';
+
+test('arrears', () => assert.deepEqual(calculateArrears([{amount:1000},{amount:1000}], [{amount:1500}]), {charged:2000,paid:1500,arrears:500,credit:0}));
+test('lease end', () => assert.equal(leaseEndDate('2027-01-01', 12), '2027-12-31'));
+test('payment validation', () => assert.equal(validatePaymentRows([{date:'bad',amount:0,tenant:''}]).valid, false));
