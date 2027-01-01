@@ -1,18 +1,47 @@
 # RentalOps Toolkit
 
-Open-source property-operations utilities for small landlords and rental operators, with EN/RU/UZ support.
+## Every rent payment. Every wallet. Every currency. One clear picture.
+
+**The rental operations command centre for landlords who are done with
+spreadsheet chaos.** Arrears intelligence, multi-currency wallets,
+cross-border transfers and reconciliation — live in your browser today,
+with a full property platform in development. Open source (Apache-2.0),
+zero dependencies, EN/RU/UZ.
 
 [![CI](https://github.com/muzaffarr-uk/rentalops-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/muzaffarr-uk/rentalops-toolkit/actions/workflows/ci.yml)
 
-## Live demo
+> **▶ Live demo:** https://muzaffarr-uk.github.io/rentalops-toolkit/
+> Synthetic data only; everything runs locally in the page.
 
-**Try it in your browser:** https://muzaffarr-uk.github.io/rentalops-toolkit/
-— arrears calculator, lease end date, expense reconciliation, CSV
-validation and multi-currency wallets (GBP/USD/EUR/UZS) with cross-wallet
-transfers and bank-statement import, in English, Russian and Uzbek. Synthetic data only; everything
-runs locally in the page.
+![RentalOps dashboard product preview](docs/assets/dashboard-preview.svg)
+*Product preview with synthetic data — full dashboard in development.*
 
-## Features
+![Multi-currency wallets preview](docs/assets/wallets-preview.svg)
+*Multi-currency wallets — live in the demo.*
+
+![Arrears intelligence preview](docs/assets/arrears-preview.svg)
+*Arrears ageing — live in the demo.*
+
+![RentalOps workflow preview](docs/assets/workflow-preview.svg)
+*Charge → collect → allocate → transfer → reconcile → report.*
+
+## Why RentalOps?
+
+Small landlords juggle part-payments, cash in one currency, bank transfers
+in another, petty cash, repairs and lease dates across five different
+places. RentalOps brings the money picture together: what was charged,
+what actually arrived, which wallet it landed in, what it is worth in
+your base currency, and who still owes what.
+
+We oversell the vision and under-claim the present: **Live now** works
+today, **In development** is being built, **Coming soon** is roadmap —
+never presented as shipped. No invented customer counts, ratings,
+testimonials or revenue claims.
+
+## Capabilities
+
+### ✅ Live now
+
 
 - Rent arrears calculation, with arrears ageing buckets (current / 1–30 / 31–60 / 61+ days)
 - Lease end-date calculation
@@ -31,6 +60,48 @@ runs locally in the page.
   Banking consent via a regulated provider, never bank passwords
 - EN/RU/UZ labels and locale-aware money formatting
 - Synthetic examples only; no customer data, no network calls, no dependencies
+
+
+### 🚧 In development
+- Properties, units, tenancies and tenant records
+- Recurring rent schedules, deposits, fees and invoicing with
+  part-payment allocation
+- Live Open Banking sync via a regulated provider (consent at your
+  bank; never bank passwords) — demo connection today is simulated
+- Live FX-rate feeds for wallet totals and transfers
+- Arrears / income / expense / tax-ready reports with CSV, Sheets and
+  Excel export
+- Accounts, encrypted cloud sync and multi-device access
+- Full command dashboard (preview above)
+
+### 🔜 Coming soon
+- Mobile app and tenant portal (balances, history, receipts)
+- Smart rent, arrears, renewal and compliance reminders
+- Maintenance tickets, contractor tracking and document vault
+- E-sign tenancy agreements, notices and statements
+- AI cash-flow forecasting, late-payment risk flags and EN/RU/UZ
+  monthly summaries
+- Google Sheets / accounting / payment-link integrations, webhooks,
+  public API
+- Teams, roles/permissions and white-label deployment
+
+## Workflow
+
+1. **Charge** — rent schedules *(in development; calculator live)*
+2. **Collect** — cash / bank transfer / card into the right wallet *(live)*
+3. **Allocate** — part-payments, arrears ageing, credit *(live)*
+4. **Transfer** — cross-wallet/currency with FX and fees *(live)*
+5. **Reconcile** — statement CSV import *(live)*; Open Banking sync
+   *(in development)*
+6. **Report** — base-currency totals *(live)*; accountant-ready reports
+   *(in development)*
+
+## Pricing
+
+- **Open-source toolkit: £0** — Apache-2.0, live today.
+- **Hosted RentalOps: TBA** — announced before launch, no commitment today.
+- **Commercial Rental ERP:** separate Scale product; this toolkit is its
+  open-source companion.
 
 ## Quickstart
 
@@ -67,8 +138,14 @@ Not yet published to npm — clone the repository to use it.
 
 ## Roadmap
 
-- v0.5: live FX-rate provider hook, API docs, RU/UZ guides
-- v1.0: stable schemas, migration guide, security review
+- **v0.5 (live):** money core — arrears, wallets, transfers,
+  reconciliation, CSV import, EN/RU/UZ marketing demo with previews
+- **In development:** platform layer — properties/tenants, rent
+  schedules, accounts & sync, live FX, Open Banking, reports/exports,
+  dashboard, API docs, RU/UZ guides
+- **Coming soon:** operator suite — mobile/tenant portal, reminders,
+  maintenance, e-sign, AI insights, integrations, teams, white label
+- **v1.0:** stable schemas, migration guide, security review
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
 

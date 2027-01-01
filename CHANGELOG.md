@@ -3,6 +3,19 @@
 All notable changes to RentalOps Toolkit are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.5.0] - 2027-01-01
+### Added
+- Professional marketing landing page in the live demo: hero, capability
+  grid with **Live now / In development / Coming soon** badges, six-step
+  workflow, pricing (open source £0, hosted TBA), roadmap and FAQ.
+  Unshipped capabilities are labelled, never claimed as live; no fake
+  users, testimonials, ratings or revenue numbers.
+- Screenshot-style product-preview assets in `docs/assets/`
+  (dashboard, wallets, arrears, workflow) using synthetic data and
+  labelled "Product preview".
+- README marketing copy, capability/status tables, workflow, pricing
+  and expanded roadmap.
+
 ## [0.4.0] - 2027-01-01
 ### Added
 - Multi-currency wallets (`src/wallets.js`): cash / bank / card / e-wallet
