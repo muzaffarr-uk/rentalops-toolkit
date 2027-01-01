@@ -109,3 +109,11 @@ function round2(value) {
 export function formatMoney(amount, currency = 'GBP', locale = 'en-GB') {
   return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(Number(amount) || 0);
 }
+
+export {
+  CURRENCIES, WALLET_TYPES, PAYMENT_METHODS, MOVEMENT_TYPES,
+  roundMoney, createWallet, createMovement, walletBalance,
+  convertAmount, summariseWallets, transferBetweenWallets,
+  filterMovements, parseBankStatementCsv, importMovements,
+  simulateBankConnection,
+} from './wallets.js';
