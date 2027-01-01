@@ -1,0 +1,1 @@
+{"description":"Open-source property operations utilities for small landlords and rental operators","engines":{"node":">=20"},"license":"Apache-2.0","name":"rentalops-toolkit","scripts":{"test":"node --test"},"type":"module","version":"0.1.0"}
