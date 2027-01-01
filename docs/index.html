@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentalOps Toolkit — Live Demo</title>
+<meta name="description" content="Open-source property operations utilities for small landlords: arrears, lease dates, expense reconciliation and CSV validation. EN/RU/UZ.">
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--accent:#0e7490;--accent2:#155e75;--good:#15803d;--bad:#b91c1c;--line:#e2e8f0;--soft:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--soft);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--bg),var(--accent2));color:#fff;padding:36px 20px 28px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header p{margin:0;color:#cbd5e1;max-width:720px;line-height:1.5}
+.badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:13px}
+.lang{margin-top:18px;display:flex;gap:8px}.lang button{cursor:pointer;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:7px 16px;border-radius:999px;font-weight:600}
+.lang button.on{background:#fff;color:var(--bg)}
+main{padding:24px 0 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.card h2{margin:0 0 4px;font-size:20px}.card .sub{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.45}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:13px;min-height:130px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{margin-top:16px;background:var(--soft);border-radius:12px;padding:14px}
+.big{font-size:30px;font-weight:800}.big.bad{color:var(--bad)}.big.good{color:var(--good)}
+.kv{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--line)}.kv:last-child{border-bottom:0}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}
+.barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+button.act{cursor:pointer;margin-top:14px;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;font-size:15px}
+.err{color:var(--bad);font-size:14px;margin:4px 0}.ok{color:var(--good);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
+footer{color:var(--muted);font-size:14px;padding:0 0 36px;line-height:1.6}footer a{color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🏠 RentalOps Toolkit</h1>
+<p data-i="tagline">Open-source property-operations utilities for small landlords and rental operators. Everything below runs live in your browser — try it, change the numbers. Synthetic demo data only; nothing is sent anywhere.</p>
+<div class="badges"><span class="badge">Apache-2.0</span><span class="badge">No dependencies</span><span class="badge">EN · RU · UZ</span><span class="badge">v0.3.0</span></div>
+<div class="lang" role="group" aria-label="Language">
+<button data-lang="en" class="on">English</button><button data-lang="ru">Русский</button><button data-lang="uz">O‘zbek</button>
+</div>
+</div></header>
+
+<main class="wrap"><div class="grid">
+
+<section class="card">
+<h2 data-i="arrearsT">💷 Rent arrears</h2>
+<p class="sub" data-i="arrearsS">What a tenant owes after part-payments, with ageing buckets.</p>
+<div class="row">
+<div><label data-i="rent">Monthly rent (£)</label><input id="rent" type="number" value="1200" min="0"></div>
+<div><label data-i="months">Months charged</label><input id="months" type="number" value="3" min="1" max="24"></div>
+</div>
+<label data-i="paid">Total paid so far (£)</label><input id="paid" type="number" value="2450" min="0">
+<div class="result">
+<div class="barlbl"><span data-i="arrears">Arrears</span><span id="arrPct"></span></div>
+<div class="big bad" id="arrearsOut">—</div>
+<div id="ageing"></div>
+<div class="kv"><span data-i="charged">Charged</span><b id="chargedOut"></b></div>
+<div class="kv"><span data-i="paidL">Paid</span><b id="paidOut"></b></div>
+<div class="kv"><span data-i="credit">Credit</span><b id="creditOut"></b></div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-i="leaseT">📅 Lease end date</h2>
+<p class="sub" data-i="leaseS">End date for a fixed-term tenancy, plus days remaining.</p>
+<label data-i="start">Lease start</label><input id="start" type="date" value="2027-01-01">
+<label data-i="term">Term (months)</label><input id="term" type="number" value="12" min="1" max="60">
+<div class="result">
+<div class="barlbl"><span data-i="leaseEnd">Lease end</span></div>
+<div class="big" id="leaseOut">—</div>
+<div class="kv"><span data-i="daysLeft">Days from today</span><b id="daysOut"></b></div>
+<div class="kv"><span data-i="renew">Renewal reminder (60 days before)</span><b id="renewOut"></b></div>
+</div>
+<p class="note" data-i="leaseNote">A 12-month lease starting 1 Jan ends 31 Dec — the day before the anniversary.</p>
+</section>
+
+<section class="card">
+<h2 data-i="expT">🧾 Expense reconciliation</h2>
+<p class="sub" data-i="expS">Petty-cash in/out against an opening balance, by category. Negative = top-up/refund in.</p>
+<label data-i="opening">Opening balance (£)</label><input id="opening" type="number" value="200">
+<div id="expRows"></div>
+<button class="act" id="addExp" data-i="addRow">+ Add expense</button>
+<div class="result">
+<div class="barlbl"><span data-i="closing">Closing balance</span></div>
+<div class="big" id="closingOut">—</div>
+<div id="byCat"></div>
+<div class="kv"><span data-i="moneyOut">Money out</span><b id="outOut"></b></div>
+<div class="kv"><span data-i="moneyIn">Money in</span><b id="inOut"></b></div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-i="csvT">✅ Payment CSV validation</h2>
+<p class="sub" data-i="csvS">Paste a payments CSV (date,tenant,amount). Bad rows are reported by row number — never guessed. One row below is broken on purpose.</p>
+<textarea id="csv">date,tenant,amount
+2027-01-03,Demo Tenant A,1200
+2027-02-03,Demo Tenant A,1200
+not-a-date,Demo Tenant B,-50
+2027-03-03,,900</textarea>
+<div class="result" id="csvOut"></div>
+</section>
+
+</div></main>
+
+<footer class="wrap">
+<span data-i="foot">Free and open source (Apache-2.0), maintained by Scale / Rental ERP. The commercial Rental ERP system is separate.</span><br>
+<a href="https://github.com/muzaffarr-uk/rentalops-toolkit">GitHub repository</a> ·
+<a href="https://github.com/muzaffarr-uk/rentalops-toolkit/blob/main/docs/expense-reconciliation.md">Expense guide</a> ·
+<a href="https://github.com/muzaffarr-uk/rentalops-toolkit/tree/main/templates">CSV templates</a>
+</footer>
+
+<script>
+// Same logic as src/index.js in the repository (inlined so this page is self-contained).
+const round2=v=>Math.round((Number(v)+Number.EPSILON)*100)/100;
+function calculateArrears(charges,payments){const charged=charges.reduce((s,x)=>s+Number(x.amount||0),0),paid=payments.reduce((s,x)=>s+Number(x.amount||0),0);return{charged,paid,arrears:Math.max(charged-paid,0),credit:Math.max(paid-charged,0)}}
+function leaseEndDate(start,months){const d=new Date(start+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+months);d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)}
+function arrearsAgeing(charges,payments,asOf){let rem=payments.reduce((s,x)=>s+Number(x.amount||0),0);const b={current:0,days1_30:0,days31_60:0,days61Plus:0};for(const c of[...charges].sort((a,b2)=>a.dueDate.localeCompare(b2.dueDate))){const cov=Math.min(rem,c.amount);rem-=cov;const un=c.amount-cov;if(!un)continue;const days=Math.floor((Date.parse(asOf)-Date.parse(c.dueDate))/864e5);if(days<=0)b.current+=un;else if(days<=30)b.days1_30+=un;else if(days<=60)b.days31_60+=un;else b.days61Plus+=un}return b}
+function reconcileExpenses(rows,{openingBalance=0}={}){const errors=[],byCategory={};let totalOut=0,totalIn=0,counted=0;rows.forEach((row,i)=>{const amount=Number(row?.amount);if(!row?.date||Number.isNaN(Date.parse(row.date))){errors.push({row:i+1,field:'date',message:'Invalid date'});return}if(!row.category||!String(row.category).trim()){errors.push({row:i+1,field:'category',message:'Category is required'});return}if(!Number.isFinite(amount)||amount===0){errors.push({row:i+1,field:'amount',message:'Amount must be a non-zero number'});return}counted++;const cat=String(row.category).trim();byCategory[cat]=round2((byCategory[cat]||0)+amount);if(amount>0)totalOut=round2(totalOut+amount);else totalIn=round2(totalIn-amount)});return{openingBalance:round2(openingBalance),totalOut,totalIn,closingBalance:round2(openingBalance+totalIn-totalOut),byCategory,counted,valid:errors.length===0,errors}}
+function parseCsv(text){const[header,...lines]=text.trim().split(/\r?\n/);const keys=header.split(',').map(x=>x.trim());return lines.filter(Boolean).map(line=>Object.fromEntries(line.split(',').map((v,i)=>[keys[i],v.trim()])))}
+function validatePaymentRows(rows){const errors=[];rows.forEach((row,i)=>{if(!row.date||Number.isNaN(Date.parse(row.date)))errors.push({row:i+1,field:'date',message:'Invalid date'});if(!(Number(row.amount)>0))errors.push({row:i+1,field:'amount',message:'Amount must be positive'});if(!row.tenant)errors.push({row:i+1,field:'tenant',message:'Tenant is required'})});return{valid:errors.length===0,errors}}
+
+const I18N={
+en:{tagline:'Open-source property-operations utilities for small landlords and rental operators. Everything below runs live in your browser — try it, change the numbers. Synthetic demo data only; nothing is sent anywhere.',arrearsT:'💷 Rent arrears',arrearsS:'What a tenant owes after part-payments, with ageing buckets.',rent:'Monthly rent (£)',months:'Months charged',paid:'Total paid so far (£)',arrears:'Arrears',charged:'Charged',paidL:'Paid',credit:'Credit',leaseT:'📅 Lease end date',leaseS:'End date for a fixed-term tenancy, plus days remaining.',start:'Lease start',term:'Term (months)',leaseEnd:'Lease end',daysLeft:'Days from today',renew:'Renewal reminder (60 days before)',leaseNote:'A 12-month lease starting 1 Jan ends 31 Dec — the day before the anniversary.',expT:'🧾 Expense reconciliation',expS:'Petty-cash in/out against an opening balance, by category. Negative = top-up/refund in.',opening:'Opening balance (£)',addRow:'+ Add expense',closing:'Closing balance',moneyOut:'Money out',moneyIn:'Money in',csvT:'✅ Payment CSV validation',csvS:'Paste a payments CSV (date,tenant,amount). Bad rows are reported by row number — never guessed. One row below is broken on purpose.',foot:'Free and open source (Apache-2.0), maintained by Scale / Rental ERP. The commercial Rental ERP system is separate.',cur:'Current',d30:'1–30 days',d60:'31–60 days',d61:'61+ days',valid:'✓ All rows valid',row:'Row',cat:'Category',amt:'Amount (£)'},
+ru:{tagline:'Открытые утилиты для небольших арендодателей и операторов аренды. Всё ниже работает прямо в браузере — меняйте цифры. Только синтетические демо-данные; ничего никуда не отправляется.',arrearsT:'💷 Задолженность по аренде',arrearsS:'Сколько должен арендатор после частичных оплат, с разбивкой по срокам.',rent:'Аренда в месяц (£)',months:'Месяцев начислено',paid:'Всего оплачено (£)',arrears:'Задолженность',charged:'Начислено',paidL:'Оплачено',credit:'Переплата',leaseT:'📅 Окончание аренды',leaseS:'Дата окончания срочного договора и оставшиеся дни.',start:'Начало аренды',term:'Срок (месяцев)',leaseEnd:'Окончание аренды',daysLeft:'Дней от сегодня',renew:'Напоминание о продлении (за 60 дней)',leaseNote:'Аренда на 12 месяцев с 1 января заканчивается 31 декабря — накануне годовщины.',expT:'🧾 Сверка расходов',expS:'Мелкая касса: приход/расход к начальному балансу, по категориям. Минус = пополнение/возврат.',opening:'Начальный баланс (£)',addRow:'+ Добавить расход',closing:'Конечный баланс',moneyOut:'Расход',moneyIn:'Приход',csvT:'✅ Проверка CSV платежей',csvS:'Вставьте CSV платежей (date,tenant,amount). Ошибки показываются по номеру строки. Одна строка ниже специально сломана.',foot:'Бесплатно и открыто (Apache-2.0), поддерживает Scale / Rental ERP. Коммерческая система Rental ERP — отдельно.',cur:'Текущая',d30:'1–30 дней',d60:'31–60 дней',d61:'61+ дней',valid:'✓ Все строки верны',row:'Строка',cat:'Категория',amt:'Сумма (£)'},
+uz:{tagline:'Kichik uy egalari va ijara operatorlari uchun ochiq dasturiy vositalar. Quyidagilarning hammasi brauzeringizda jonli ishlaydi — raqamlarni o‘zgartirib ko‘ring. Faqat sintetik demo ma’lumotlar; hech narsa yuborilmaydi.',arrearsT:'💷 Ijara qarzi',arrearsS:'Qisman to‘lovlardan keyin ijarachi qancha qarzdor, muddatlar bo‘yicha.',rent:'Oylik ijara (£)',months:'Hisoblangan oylar',paid:'Jami to‘langan (£)',arrears:'Qarz',charged:'Hisoblangan',paidL:'To‘langan',credit:'Ortiqcha to‘lov',leaseT:'📅 Ijara tugashi',leaseS:'Muddatli ijara shartnomasi tugash sanasi va qolgan kunlar.',start:'Ijara boshlanishi',term:'Muddat (oy)',leaseEnd:'Ijara tugashi',daysLeft:'Bugundan kunlar',renew:'Yangilash eslatmasi (60 kun oldin)',leaseNote:'1-yanvardan 12 oylik ijara 31-dekabrda tugaydi — yillikdan bir kun oldin.',expT:'🧾 Xarajatlar solishtiruvi',expS:'Mayda kassa: boshlang‘ich balansga kirim/chiqim, kategoriyalar bo‘yicha. Manfiy = to‘ldirish/qaytarish.',opening:'Boshlang‘ich balans (£)',addRow:'+ Xarajat qo‘shish',closing:'Yakuniy balans',moneyOut:'Chiqim',moneyIn:'Kirim',csvT:'✅ To‘lov CSV tekshiruvi',csvS:'To‘lovlar CSV sini joylang (date,tenant,amount). Xatolar qator raqami bilan ko‘rsatiladi. Quyida bitta qator ataylab buzilgan.',foot:'Bepul va ochiq (Apache-2.0), Scale / Rental ERP qo‘llab-quvvatlaydi. Tijorat Rental ERP tizimi alohida.',cur:'Joriy',d30:'1–30 kun',d60:'31–60 kun',d61:'61+ kun',valid:'✓ Barcha qatorlar to‘g‘ri',row:'Qator',cat:'Kategoriya',amt:'Summa (£)'}
+};
+let lang='en';
+const $=id=>document.getElementById(id);
+const money=v=>new Intl.NumberFormat(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'uz-UZ',{style:'currency',currency:'GBP'}).format(v||0);
+
+let expenses=[
+{date:'2027-01-02',category:'Repairs',amount:45.50},
+{date:'2027-01-05',category:'Cleaning',amount:60},
+{date:'2027-01-09',category:'Top-up',amount:-100},
+{date:'2027-01-12',category:'Repairs',amount:32.99},
+{date:'2027-01-15',category:'Utilities',amount:88.20}];
+function renderExpRows(){
+ $('expRows').innerHTML='<table><tr><th>'+I18N[lang].cat+'</th><th>'+I18N[lang].amt+'</th></tr>'+
+ expenses.map((e,i)=>'<tr><td><input data-i="'+i+'" data-f="category" value="'+e.category.replace(/"/g,'&quot;')+'" style="padding:6px 8px"></td><td><input data-i="'+i+'" data-f="amount" type="number" step="0.01" value="'+e.amount+'" style="padding:6px 8px;text-align:right"></td></tr>').join('')+'</table>';
+ document.querySelectorAll('#expRows input').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.i;expenses[i][inp.dataset.f]=inp.dataset.f==='amount'?Number(inp.value):inp.value;calc()}));
+}
+function calc(){
+ const t=I18N[lang];
+ // Arrears: charges due monthly ending this month, so ageing is meaningful
+ const rent=Number($('rent').value)||0,months=Math.max(1,Math.min(24,Number($('months').value)||1)),paid=Number($('paid').value)||0;
+ const now=new Date();const charges=[];
+ for(let i=months-1;i>=0;i--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1));charges.push({amount:rent,dueDate:d.toISOString().slice(0,10)})}
+ const a=calculateArrears(charges,[{amount:paid}]);
+ $('arrearsOut').textContent=money(a.arrears);
+ $('arrearsOut').className='big '+(a.arrears>0?'bad':'good');
+ $('arrPct').textContent=a.charged?Math.round(a.arrears/a.charged*100)+'%':'';
+ $('chargedOut').textContent=money(a.charged);$('paidOut').textContent=money(a.paid);$('creditOut').textContent=money(a.credit);
+ const age=arrearsAgeing(charges,[{amount:paid}],now.toISOString().slice(0,10));
+ const buckets=[[t.cur,age.current],[t.d30,age.days1_30],[t.d60,age.days31_60],[t.d61,age.days61Plus]];
+ $('ageing').innerHTML=buckets.map(([l,v])=>'<div class="barlbl"><span>'+l+'</span><span>'+money(v)+'</span></div><div class="bar"><i style="width:'+(a.arrears?Math.round(v/a.arrears*100):0)+'%"></i></div>').join('');
+ // Lease
+ const end=leaseEndDate($('start').value||'2027-01-01',Number($('term').value)||12);
+ $('leaseOut').textContent=new Date(end+'T00:00:00Z').toLocaleDateString(lang==='en'?'en-GB':lang==='ru'?'ru-RU':'uz-UZ',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ $('daysOut').textContent=Math.round((Date.parse(end)-Date.parse(now.toISOString().slice(0,10)))/864e5);
+ $('renewOut').textContent=new Date(Date.parse(end)-60*864e5).toISOString().slice(0,10);
+ // Expenses
+ const r=reconcileExpenses(expenses,{openingBalance:Number($('opening').value)||0});
+ $('closingOut').textContent=money(r.closingBalance);
+ $('closingOut').className='big '+(r.closingBalance<0?'bad':'good');
+ $('outOut').textContent=money(r.totalOut);$('inOut').textContent=money(r.totalIn);
+ $('byCat').innerHTML=Object.entries(r.byCategory).map(([c,v])=>'<div class="kv"><span>'+c.replace(/</g,'&lt;')+'</span><b>'+money(v)+'</b></div>').join('');
+ // CSV
+ const v=validatePaymentRows(parseCsv($('csv').value));
+ $('csvOut').innerHTML=v.valid?'<span class="ok">'+t.valid+'</span>':v.errors.map(e=>'<p class="err">✗ '+t.row+' '+e.row+': '+e.field+' — '+e.message+'</p>').join('');
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+ lang=b.dataset.lang;
+ document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(I18N[lang][k])el.textContent=I18N[lang][k]});
+ document.documentElement.lang=lang;renderExpRows();calc();
+}));
+['rent','months','paid','start','term','opening','csv'].forEach(id=>$(id).addEventListener('input',calc));
+$('addExp').addEventListener('click',()=>{expenses.push({date:new Date().toISOString().slice(0,10),category:'Repairs',amount:25});renderExpRows();calc()});
+renderExpRows();calc();
+</script>
+</body>
+</html>
