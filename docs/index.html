@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RentalOps Toolkit — Live Demo</title>
-<meta name="description" content="Open-source property operations utilities for small landlords: arrears, lease dates, expense reconciliation and CSV validation. EN/RU/UZ.">
+<title>RentalOps Toolkit — The Rental Operations Command Centre | Live Demo</title>
+<meta name="description" content="RentalOps Toolkit: arrears intelligence, multi-currency wallets, cross-wallet transfers, reconciliation and CSV import for landlords and rental operators. Live demo, EN/RU/UZ, open source.">
 <style>
 :root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--accent:#0e7490;--accent2:#155e75;--good:#15803d;--bad:#b91c1c;--line:#e2e8f0;--soft:#f1f5f9}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--soft);color:var(--ink)}
@@ -42,19 +42,127 @@ footer{color:var(--muted);font-size:14px;padding:0 0 36px;line-height:1.6}footer
 .bankbox{margin-top:22px;border:1px dashed var(--accent);border-radius:14px;padding:16px}
 button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 
+
+/* marketing v0.5 */
+.herocta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none}.btn.primary{background:#fff;color:#0f172a}.btn.ghostw{border:1px solid rgba(255,255,255,.55);color:#fff}
+.herostats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}.herostat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px}.herostat b{font-size:22px;display:block}.herostat span{color:#cbd5e1;font-size:13px}
+section.marketing{margin:34px 0}.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;font-size:12px}.marketing h2{font-size:clamp(26px,4vw,38px);margin:6px 0 10px;line-height:1.15}.lead{color:#475569;font-size:17px;line-height:1.65;max-width:820px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}figure.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(15,23,42,.1)}figure.shot img{width:100%;display:block}figure.shot figcaption{padding:14px 16px;color:var(--muted);font-size:14px;line-height:1.5}figure.shot figcaption b{color:var(--ink)}
+.featgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;margin-top:20px}.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px}.feat h3{margin:10px 0 7px}.feat p{color:var(--muted);line-height:1.55;margin:0;font-size:14.5px}.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.pill.live{background:#dcfce7;color:#166534}.pill.dev{background:#fef3c7;color:#92400e}.pill.soon{background:#e0e7ff;color:#3730a3}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-top:20px}.step{background:linear-gradient(160deg,#0f172a,#155e75);color:#fff;border-radius:16px;padding:18px;position:relative}.step .n{width:34px;height:34px;border-radius:50%;background:#fff;color:#0f172a;display:grid;place-items:center;font-weight:900}.step h3{margin:12px 0 6px}.step p{color:#cbd5e1;line-height:1.5;font-size:14px;margin:0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.panel ul{line-height:1.75;color:#475569;padding-left:20px}.price{font-size:36px;font-weight:900}.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}summary{font-weight:800;cursor:pointer}details p{color:var(--muted);line-height:1.6}
+.ctaband{background:linear-gradient(135deg,#0f172a,#0e7490);color:#fff;border-radius:22px;padding:34px;margin:36px 0}.ctaband p{color:#cbd5e1;line-height:1.65;max-width:760px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>🏠 RentalOps Toolkit</h1>
-<p data-i="tagline">Open-source property-operations utilities for small landlords and rental operators. Everything below runs live in your browser — try it, change the numbers. Synthetic demo data only; nothing is sent anywhere.</p>
-<div class="badges"><span class="badge">Apache-2.0</span><span class="badge">No dependencies</span><span class="badge">EN · RU · UZ</span><span class="badge">v0.4.0</span><span class="badge">Wallets · GBP/USD/EUR/UZS</span></div>
+<h1>🏠 RentalOps Toolkit</h1><p style="font-size:clamp(20px,3vw,28px);color:#fff;font-weight:700;margin:0 0 10px">Every rent payment. Every wallet. Every currency. One clear picture.</p>
+<p data-i="tagline">The rental operations command centre for landlords who are done with spreadsheet chaos. Arrears intelligence, multi-currency wallets, cross-border transfers and reconciliation — live in your browser right now, with a full property platform in development. Synthetic demo data; nothing is sent anywhere.</p>
+<div class="badges"><span class="badge">Apache-2.0</span><span class="badge">No dependencies</span><span class="badge">EN · RU · UZ</span><span class="badge">v0.5.0</span><span class="badge">Wallets · GBP/USD/EUR/UZS</span></div>
+<div class="herocta"><a class="btn primary" href="#demo">▶ Try the live demo</a><a class="btn ghostw" href="https://github.com/muzaffarr-uk/rentalops-toolkit">View on GitHub</a><a class="btn ghostw" href="#roadmap">See the roadmap</a></div>
+<div class="herostats"><div class="herostat"><b>4 currencies</b><span>GBP · USD · EUR · UZS wallets</span></div><div class="herostat"><b>3 languages</b><span>English · Russian · Uzbek</span></div><div class="herostat"><b>Zero dependencies</b><span>Runs locally, nothing sent anywhere</span></div><div class="herostat"><b>Apache-2.0</b><span>Free &amp; open source, forever</span></div></div>
 <div class="lang" role="group" aria-label="Language">
 <button data-lang="en" class="on">English</button><button data-lang="ru">Русский</button><button data-lang="uz">O‘zbek</button>
 </div>
 </div></header>
 
-<main class="wrap"><div class="grid">
+<main class="wrap">
+<section class="marketing" id="why">
+<div class="eyebrow">Why RentalOps</div>
+<h2>Stop chasing rent across spreadsheets, bank apps and chat threads.</h2>
+<p class="lead">Small landlords and rental operators juggle part-payments, cash in one currency, bank transfers in another, petty cash, repairs and lease dates — usually in five different places. RentalOps brings the money picture together: what was charged, what actually arrived, which wallet it landed in, what it is worth in your base currency, and who still owes what. The tools below are <b>live now</b>; the platform around them is being built in the open, and everything not yet shipped is labelled honestly.</p>
+<div class="shots">
+<figure class="shot"><img src="assets/dashboard-preview.svg" alt="RentalOps dashboard product preview with synthetic data"><figcaption><b>Command dashboard — product preview.</b> Portfolio totals, arrears and wallet balances at a glance. Synthetic data; full dashboard <span class="pill dev">In development</span></figcaption></figure>
+<figure class="shot"><img src="assets/wallets-preview.svg" alt="Multi-currency wallets product preview"><figcaption><b>Multi-currency wallets — live in the demo below.</b> Cash, bank and card wallets in GBP, USD, EUR and UZS with a full movement ledger. <span class="pill live">Live now</span></figcaption></figure>
+<figure class="shot"><img src="assets/arrears-preview.svg" alt="Arrears ageing product preview"><figcaption><b>Arrears intelligence — live in the demo below.</b> Charged vs paid, ageing buckets and credit, recalculated as you type. <span class="pill live">Live now</span></figcaption></figure>
+<figure class="shot"><img src="assets/workflow-preview.svg" alt="RentalOps workflow product preview"><figcaption><b>From rent due to reconciled — workflow preview.</b> Charge, collect, allocate, transfer, reconcile, report. Automation stages marked in development / coming soon. <span class="pill soon">Coming soon</span></figcaption></figure>
+</div></section>
+
+<section class="marketing" id="features">
+<div class="eyebrow">Capabilities</div><h2>Powerful today. Ambitious tomorrow — labelled either way.</h2>
+<p class="lead">We would rather oversell the vision and under-claim the present than the reverse. <span class="pill live">Live now</span> works in this page today. <span class="pill dev">In development</span> is actively being built. <span class="pill soon">Coming soon</span> is on the roadmap, not in your hands yet.</p>
+<div class="featgrid">
+<div class="feat"><span class="pill live">Live now</span><h3>💷 Arrears intelligence</h3><p>Charged vs paid after part-payments, ageing buckets (current / 1–30 / 31–60 / 61+ days) and tenant credit — the answer to “who owes me what?” in seconds.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>👛 Multi-currency wallets</h3><p>Cash, bank, card and e-wallets in GBP, USD, EUR and UZS, each with its own balance and a searchable movement ledger. One total in your base currency.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>🔀 Cross-wallet transfers</h3><p>Move money between wallets and currencies with FX rate and fee, recording transfer-out, fee and transfer-in on both sides. No mystery gaps in the ledger.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>🧾 Reconciliation &amp; petty cash</h3><p>Expense and petty-cash reconciliation by category against an opening balance, with invalid rows reported by number — never silently guessed.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>🏦 Bank-statement import</h3><p>Import statement CSV into a wallet with UK/ISO dates, money-in/out columns, row-level errors and de-duplication on re-import.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>📅 Lease dates &amp; reminders logic</h3><p>Fixed-term end dates, days remaining and renewal-reminder dates calculated correctly — including the day-before-anniversary rule.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>🌍 EN · RU · UZ</h3><p>Built for cross-border landlords from day one: English, Russian and Uzbek labels with locale-aware money formatting.</p></div>
+<div class="feat"><span class="pill live">Live now</span><h3>🔒 Private by design</h3><p>Zero dependencies, runs locally in your browser, synthetic demo data, no network calls, no bank passwords — ever.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>🏠 Properties, units &amp; tenants</h3><p>Full records for properties, units, tenancies and tenants, so every charge and payment attaches to the right home and household.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>🔁 Rent schedules &amp; invoicing</h3><p>Recurring rent charges, deposits, fees and invoices generated automatically, with part-payment allocation across periods.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>🔗 Live Open Banking sync</h3><p>Consent-based bank connection via a regulated provider (TrueLayer / Plaid / GoCardless style): balances and movements flow into wallets automatically. Demo connection today is simulated.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>📈 Live FX rates</h3><p>Automatic exchange-rate feeds for wallet totals and transfers, replacing the demo’s editable manual rates.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>📊 Reports &amp; exports</h3><p>Arrears, income, expense and tax-ready summaries with CSV / Sheets / Excel export for your accountant.</p></div>
+<div class="feat"><span class="pill dev">In development</span><h3>☁️ Accounts &amp; cloud sync</h3><p>Sign-in, encrypted cloud storage and multi-device sync so the demo’s local-only data becomes your real, backed-up ledger.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>📱 Mobile app &amp; tenant portal</h3><p>Landlord app for on-the-go approvals; tenant portal for balances, payment history and receipts.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>🔔 Smart reminders</h3><p>Rent-due, arrears-escalation, lease-renewal and compliance reminders by email and messaging apps.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>🛠️ Maintenance &amp; compliance</h3><p>Repair tickets, contractor tracking, safety certificates and document vault with expiry alerts.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>✍️ E-sign &amp; document generation</h3><p>Tenancy agreements, notices and statements generated from your data and signed electronically.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>🤖 AI insights</h3><p>Cash-flow forecasting, late-payment risk flags and plain-language monthly summaries in EN/RU/UZ.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>🧩 Integrations &amp; API</h3><p>Google Sheets, accounting platforms, payment links, webhooks and a public API for operators and agencies.</p></div>
+<div class="feat"><span class="pill soon">Coming soon</span><h3>👥 Teams, roles &amp; white label</h3><p>Multi-user access with permissions for staff and agents, plus white-label deployment for property businesses.</p></div>
+</div></section>
+
+<section class="marketing" id="workflow">
+<div class="eyebrow">Workflow</div><h2>From rent due to fully reconciled, in six moves.</h2>
+<div class="flow">
+<div class="step"><div class="n">1</div><h3>Charge</h3><p>Rent, deposits and fees scheduled per tenancy. <i>Calculator live; schedules in development.</i></p></div>
+<div class="step"><div class="n">2</div><h3>Collect</h3><p>Cash, bank transfer or card — recorded against the right wallet and currency. <i>Live now.</i></p></div>
+<div class="step"><div class="n">3</div><h3>Allocate</h3><p>Part-payments applied, arrears aged, credit carried forward. <i>Live now.</i></p></div>
+<div class="step"><div class="n">4</div><h3>Transfer</h3><p>Move funds between wallets/currencies with FX and fees on record. <i>Live now.</i></p></div>
+<div class="step"><div class="n">5</div><h3>Reconcile</h3><p>Statement import today; live Open Banking sync in development. <i>Import live.</i></p></div>
+<div class="step"><div class="n">6</div><h3>Report</h3><p>One base-currency total now; accountant-ready reports in development.</p></div>
+</div></section>
+
+<section class="marketing"><div class="split">
+<div class="panel"><div class="eyebrow">Built in the open</div><h2 style="font-size:26px">Proof, not promises.</h2><ul>
+<li>Open source under Apache-2.0 — read every line</li>
+<li>Automated tests and CI on every release</li>
+<li>Changelog and versioned releases on GitHub</li>
+<li>Synthetic demo data only; your data stays on your device</li>
+<li>Roadmap published below — hold us to it</li></ul>
+<p class="lead" style="font-size:15px">No invented customer counts, ratings or revenue claims. When real operators share testimonials with permission, they will appear here with names attached.</p></div>
+<div class="panel"><div class="eyebrow">Who it is for</div><h2 style="font-size:26px">Landlords with real-world money.</h2><ul>
+<li>Rent in one country, expenses in another</li>
+<li>Cash and bank-transfer tenants side by side</li>
+<li>Part-payments that spreadsheets quietly mangle</li>
+<li>Family or staff helping across EN / RU / UZ</li>
+<li>Operators growing from a few units to a portfolio</li></ul></div>
+</div></section>
+
+<section class="marketing" id="pricing"><div class="eyebrow">Pricing</div><h2>Free today. Honest pricing tomorrow.</h2>
+<div class="split">
+<div class="panel"><span class="pill live">Live now</span><h3>Open-source toolkit</h3><div class="price">£0</div><p class="lead" style="font-size:15px">The demo and library on this page: arrears, wallets, transfers, reconciliation, CSV import. Apache-2.0, self-host or embed.</p><a class="btn primary" style="background:#0e7490;color:#fff" href="#demo">Try the live demo</a></div>
+<div class="panel"><span class="pill dev">In development</span><h3>Hosted RentalOps</h3><div class="price">TBA</div><p class="lead" style="font-size:15px">Accounts, cloud sync, Open Banking, reports and reminders as a hosted service. Pricing announced before launch — no card, no commitment today.</p><a class="btn ghostw" style="border-color:#0e7490;color:#0e7490" href="https://github.com/muzaffarr-uk/rentalops-toolkit/issues">Follow / request access on GitHub</a></div>
+<div class="panel"><span class="pill soon">Coming soon</span><h3>Commercial Rental ERP</h3><div class="price">Separate</div><p class="lead" style="font-size:15px">Scale’s commercial Rental ERP for property businesses remains a separate product. RentalOps Toolkit is its open-source companion, not a replacement.</p></div>
+</div></section>
+
+<section class="marketing" id="roadmap"><div class="eyebrow">Roadmap</div><h2>Where this is going.</h2>
+<div class="road">
+<div class="panel"><span class="pill live">Live now · v0.5</span><h3>Money core</h3><p class="lead" style="font-size:15px">Arrears, lease dates, reconciliation, CSV validation/import, multi-currency wallets and transfers, EN/RU/UZ demo.</p></div>
+<div class="panel"><span class="pill dev">In development</span><h3>Platform layer</h3><p class="lead" style="font-size:15px">Properties/tenants, rent schedules, accounts &amp; sync, live FX, Open Banking sync, reports and exports.</p></div>
+<div class="panel"><span class="pill soon">Coming soon</span><h3>Operator suite</h3><p class="lead" style="font-size:15px">Mobile app, tenant portal, reminders, maintenance, e-sign, AI insights, integrations, teams and white label.</p></div>
+</div></section>
+
+<section class="marketing" id="faq"><div class="eyebrow">FAQ</div><h2>Straight answers.</h2>
+<details><summary>Is this a real working product or a mock-up?</summary><p>The calculators, wallets, transfers, ledger, reconciliation and CSV import below are real and run live in your browser. The wider platform (properties, tenants, cloud accounts, live bank sync) is in development and labelled as such wherever it appears.</p></details>
+<details><summary>Does it connect to my online banking?</summary><p>Not yet. Today you can import a bank-statement CSV, and the connect flow is simulated. Live connection is in development using Open Banking consent through a regulated provider — you would approve access at your bank; RentalOps would never ask for or store your bank password.</p></details>
+<details><summary>Where does my data go?</summary><p>Nowhere. The demo runs locally, uses synthetic data, and wallet entries persist only in your browser’s local storage. Cloud sync is in development and will be opt-in.</p></details>
+<details><summary>Which currencies and languages?</summary><p>GBP, USD, EUR and UZS wallets today, with editable demo FX rates (live rates in development). Interface labels in English, Russian and Uzbek.</p></details>
+<details><summary>What does it cost?</summary><p>The open-source toolkit is free under Apache-2.0. Hosted pricing is TBA and will be announced before launch; nothing on this page asks for payment.</p></details>
+<details><summary>Can I use it in my own product?</summary><p>Yes — Apache-2.0 permits commercial use with attribution. Clone the repository; the package is not yet published to npm.</p></details>
+</section>
+
+<div class="ctaband"><h2 style="margin:0 0 8px;font-size:30px">See your rent money clearly — starting now.</h2>
+<p>Try the live arrears and wallet tools below, star the repository to follow the platform build, and tell us which in-development capability you need first.</p>
+<div class="herocta"><a class="btn primary" href="#demo">▶ Try the live demo</a><a class="btn ghostw" href="https://github.com/muzaffarr-uk/rentalops-toolkit">GitHub repository</a></div></div>
+
+<h2 id="demo" style="font-size:30px;margin:10px 0 4px">Live demo — try it now</h2>
+<p class="lead" style="margin-top:0">Everything below this line is <span class="pill live">Live now</span> and recalculates as you type.</p>
+<div class="grid">
 
 <section class="card">
 <h2 data-i="arrearsT">💷 Rent arrears</h2>
@@ -230,7 +338,7 @@ function parseCsv(text){const[header,...lines]=text.trim().split(/\r?\n/);const 
 function validatePaymentRows(rows){const errors=[];rows.forEach((row,i)=>{if(!row.date||Number.isNaN(Date.parse(row.date)))errors.push({row:i+1,field:'date',message:'Invalid date'});if(!(Number(row.amount)>0))errors.push({row:i+1,field:'amount',message:'Amount must be positive'});if(!row.tenant)errors.push({row:i+1,field:'tenant',message:'Tenant is required'})});return{valid:errors.length===0,errors}}
 
 const I18N={
-en:{tagline:'Open-source property-operations utilities for small landlords and rental operators. Everything below runs live in your browser — try it, change the numbers. Synthetic demo data only; nothing is sent anywhere.',arrearsT:'💷 Rent arrears',arrearsS:'What a tenant owes after part-payments, with ageing buckets.',rent:'Monthly rent (£)',months:'Months charged',paid:'Total paid so far (£)',arrears:'Arrears',charged:'Charged',paidL:'Paid',credit:'Credit',leaseT:'📅 Lease end date',leaseS:'End date for a fixed-term tenancy, plus days remaining.',start:'Lease start',term:'Term (months)',leaseEnd:'Lease end',daysLeft:'Days from today',renew:'Renewal reminder (60 days before)',leaseNote:'A 12-month lease starting 1 Jan ends 31 Dec — the day before the anniversary.',expT:'🧾 Expense reconciliation',expS:'Petty-cash in/out against an opening balance, by category. Negative = top-up/refund in.',opening:'Opening balance (£)',addRow:'+ Add expense',closing:'Closing balance',moneyOut:'Money out',moneyIn:'Money in',csvT:'✅ Payment CSV validation',csvS:'Paste a payments CSV (date,tenant,amount). Bad rows are reported by row number — never guessed. One row below is broken on purpose.',foot:'Free and open source (Apache-2.0), maintained by Scale / Rental ERP. The commercial Rental ERP system is separate.',cur:'Current',d30:'1–30 days',d60:'31–60 days',d61:'61+ days',valid:'✓ All rows valid',row:'Row',cat:'Category',amt:'Amount (£)'},
+en:{tagline:'The rental operations command centre for landlords who are done with spreadsheet chaos. Arrears intelligence, multi-currency wallets, cross-border transfers and reconciliation — live in your browser right now, with a full property platform in development. Synthetic demo data; nothing is sent anywhere.',arrearsT:'💷 Rent arrears',arrearsS:'What a tenant owes after part-payments, with ageing buckets.',rent:'Monthly rent (£)',months:'Months charged',paid:'Total paid so far (£)',arrears:'Arrears',charged:'Charged',paidL:'Paid',credit:'Credit',leaseT:'📅 Lease end date',leaseS:'End date for a fixed-term tenancy, plus days remaining.',start:'Lease start',term:'Term (months)',leaseEnd:'Lease end',daysLeft:'Days from today',renew:'Renewal reminder (60 days before)',leaseNote:'A 12-month lease starting 1 Jan ends 31 Dec — the day before the anniversary.',expT:'🧾 Expense reconciliation',expS:'Petty-cash in/out against an opening balance, by category. Negative = top-up/refund in.',opening:'Opening balance (£)',addRow:'+ Add expense',closing:'Closing balance',moneyOut:'Money out',moneyIn:'Money in',csvT:'✅ Payment CSV validation',csvS:'Paste a payments CSV (date,tenant,amount). Bad rows are reported by row number — never guessed. One row below is broken on purpose.',foot:'Free and open source (Apache-2.0), maintained by Scale / Rental ERP. The commercial Rental ERP system is separate.',cur:'Current',d30:'1–30 days',d60:'31–60 days',d61:'61+ days',valid:'✓ All rows valid',row:'Row',cat:'Category',amt:'Amount (£)'},
 ru:{tagline:'Открытые утилиты для небольших арендодателей и операторов аренды. Всё ниже работает прямо в браузере — меняйте цифры. Только синтетические демо-данные; ничего никуда не отправляется.',arrearsT:'💷 Задолженность по аренде',arrearsS:'Сколько должен арендатор после частичных оплат, с разбивкой по срокам.',rent:'Аренда в месяц (£)',months:'Месяцев начислено',paid:'Всего оплачено (£)',arrears:'Задолженность',charged:'Начислено',paidL:'Оплачено',credit:'Переплата',leaseT:'📅 Окончание аренды',leaseS:'Дата окончания срочного договора и оставшиеся дни.',start:'Начало аренды',term:'Срок (месяцев)',leaseEnd:'Окончание аренды',daysLeft:'Дней от сегодня',renew:'Напоминание о продлении (за 60 дней)',leaseNote:'Аренда на 12 месяцев с 1 января заканчивается 31 декабря — накануне годовщины.',expT:'🧾 Сверка расходов',expS:'Мелкая касса: приход/расход к начальному балансу, по категориям. Минус = пополнение/возврат.',opening:'Начальный баланс (£)',addRow:'+ Добавить расход',closing:'Конечный баланс',moneyOut:'Расход',moneyIn:'Приход',csvT:'✅ Проверка CSV платежей',csvS:'Вставьте CSV платежей (date,tenant,amount). Ошибки показываются по номеру строки. Одна строка ниже специально сломана.',foot:'Бесплатно и открыто (Apache-2.0), поддерживает Scale / Rental ERP. Коммерческая система Rental ERP — отдельно.',cur:'Текущая',d30:'1–30 дней',d60:'31–60 дней',d61:'61+ дней',valid:'✓ Все строки верны',row:'Строка',cat:'Категория',amt:'Сумма (£)'},
 uz:{tagline:'Kichik uy egalari va ijara operatorlari uchun ochiq dasturiy vositalar. Quyidagilarning hammasi brauzeringizda jonli ishlaydi — raqamlarni o‘zgartirib ko‘ring. Faqat sintetik demo ma’lumotlar; hech narsa yuborilmaydi.',arrearsT:'💷 Ijara qarzi',arrearsS:'Qisman to‘lovlardan keyin ijarachi qancha qarzdor, muddatlar bo‘yicha.',rent:'Oylik ijara (£)',months:'Hisoblangan oylar',paid:'Jami to‘langan (£)',arrears:'Qarz',charged:'Hisoblangan',paidL:'To‘langan',credit:'Ortiqcha to‘lov',leaseT:'📅 Ijara tugashi',leaseS:'Muddatli ijara shartnomasi tugash sanasi va qolgan kunlar.',start:'Ijara boshlanishi',term:'Muddat (oy)',leaseEnd:'Ijara tugashi',daysLeft:'Bugundan kunlar',renew:'Yangilash eslatmasi (60 kun oldin)',leaseNote:'1-yanvardan 12 oylik ijara 31-dekabrda tugaydi — yillikdan bir kun oldin.',expT:'🧾 Xarajatlar solishtiruvi',expS:'Mayda kassa: boshlang‘ich balansga kirim/chiqim, kategoriyalar bo‘yicha. Manfiy = to‘ldirish/qaytarish.',opening:'Boshlang‘ich balans (£)',addRow:'+ Xarajat qo‘shish',closing:'Yakuniy balans',moneyOut:'Chiqim',moneyIn:'Kirim',csvT:'✅ To‘lov CSV tekshiruvi',csvS:'To‘lovlar CSV sini joylang (date,tenant,amount). Xatolar qator raqami bilan ko‘rsatiladi. Quyida bitta qator ataylab buzilgan.',foot:'Bepul va ochiq (Apache-2.0), Scale / Rental ERP qo‘llab-quvvatlaydi. Tijorat Rental ERP tizimi alohida.',cur:'Joriy',d30:'1–30 kun',d60:'31–60 kun',d61:'61+ kun',valid:'✓ Barcha qatorlar to‘g‘ri',row:'Qator',cat:'Kategoriya',amt:'Summa (£)'}
 };
