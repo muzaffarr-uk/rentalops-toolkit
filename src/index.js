@@ -49,3 +49,63 @@ export function arrearsAgeing(charges, payments, asOf) {
   }
   return buckets;
 }
+
+/**
+ * Reconcile petty-cash / expense rows against an opening balance.
+ * Rows: { date, category, description?, amount } where a positive amount is
+ * money out (an expense) and a negative amount is a top-up / refund in.
+ * Invalid rows are reported and excluded from the totals, never guessed at.
+ * All example data must be synthetic — never pass real tenant/customer data.
+ */
+export function reconcileExpenses(rows, { openingBalance = 0 } = {}) {
+  const errors = [];
+  const byCategory = {};
+  let totalOut = 0;
+  let totalIn = 0;
+  let counted = 0;
+
+  rows.forEach((row, i) => {
+    const amount = Number(row?.amount);
+    if (!row?.date || Number.isNaN(Date.parse(row.date))) {
+      errors.push({ row: i + 1, field: 'date', message: 'Invalid date' });
+      return;
+    }
+    if (!row.category || !String(row.category).trim()) {
+      errors.push({ row: i + 1, field: 'category', message: 'Category is required' });
+      return;
+    }
+    if (!Number.isFinite(amount) || amount === 0) {
+      errors.push({ row: i + 1, field: 'amount', message: 'Amount must be a non-zero number' });
+      return;
+    }
+    counted += 1;
+    const category = String(row.category).trim();
+    byCategory[category] = round2((byCategory[category] || 0) + amount);
+    if (amount > 0) totalOut = round2(totalOut + amount);
+    else totalIn = round2(totalIn - amount);
+  });
+
+  return {
+    openingBalance: round2(openingBalance),
+    totalOut,
+    totalIn,
+    closingBalance: round2(openingBalance + totalIn - totalOut),
+    byCategory,
+    counted,
+    valid: errors.length === 0,
+    errors,
+  };
+}
+
+export function validateExpenseCsv(text) {
+  return reconcileExpenses(parseCsv(text));
+}
+
+function round2(value) {
+  return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+}
+
+/** Format an amount for display, e.g. formatMoney(1200, 'GBP', 'en-GB'). */
+export function formatMoney(amount, currency = 'GBP', locale = 'en-GB') {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(Number(amount) || 0);
+}
