@@ -103,6 +103,15 @@ test('bank statement CSV: signed amount, UK dates, quoted commas, errors by row'
   assert.deepEqual(result.errors.map(e => e.row), [4, 5]);
 });
 
+test('bank statement CSV: semicolons preserve quoted separators and escaped quotes', () => {
+  const csv = 'date;description;amount\n2027-01-03;"Rent, flat; ""A""";1200\n2027-01-04;Fee;-4.99';
+  const result = parseBankStatementCsv(csv, { walletId: 'w_gbp', currency: 'GBP' });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.movements.map(m => [m.description, m.amount]), [
+    ['Rent, flat; "A"', 1200], ['Fee', -4.99],
+  ]);
+});
+
 test('bank statement CSV: money_in / money_out columns', () => {
   const csv = 'date,description,money_in,money_out\n2027-01-03,Demo rent,1200,\n2027-01-04,Demo fee,,4.99';
   const result = parseBankStatementCsv(csv, { walletId: 'w_gbp', currency: 'GBP' });
