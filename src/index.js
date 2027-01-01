@@ -27,3 +27,25 @@ export function parseCsv(text) {
   return lines.filter(Boolean).map(line => Object.fromEntries(line.split(',').map((v,i)=>[keys[i], v.trim()])));
 }
 export function validatePaymentCsv(text) { return validatePaymentRows(parseCsv(text)); }
+
+export const labels = {
+  en: { arrears: 'Arrears', tenant: 'Tenant', leaseEnd: 'Lease end' },
+  ru: { arrears: 'Задолженность', tenant: 'Арендатор', leaseEnd: 'Окончание аренды' },
+  uz: { arrears: 'Qarz', tenant: 'Ijarachi', leaseEnd: 'Ijara tugashi' }
+};
+export function arrearsAgeing(charges, payments, asOf) {
+  let remainingPayments = payments.reduce((s,x)=>s+Number(x.amount||0),0);
+  const buckets = { current:0, days1_30:0, days31_60:0, days61Plus:0 };
+  for (const charge of [...charges].sort((a,b)=>a.dueDate.localeCompare(b.dueDate))) {
+    const covered = Math.min(remainingPayments, charge.amount);
+    remainingPayments -= covered;
+    const unpaid = charge.amount - covered;
+    if (!unpaid) continue;
+    const days = Math.floor((Date.parse(asOf)-Date.parse(charge.dueDate))/86400000);
+    if (days <= 0) buckets.current += unpaid;
+    else if (days <= 30) buckets.days1_30 += unpaid;
+    else if (days <= 60) buckets.days31_60 += unpaid;
+    else buckets.days61Plus += unpaid;
+  }
+  return buckets;
+}
