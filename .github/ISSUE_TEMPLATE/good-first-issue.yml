@@ -1,0 +1,20 @@
+name: Good first issue / small task
+description: Small, well-scoped contribution
+title: "[good first issue] "
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: task
+    attributes: {label: Task, description: What exactly should change?}
+    validations: {required: true}
+  - type: textarea
+    id: criteria
+    attributes: {label: Acceptance criteria, description: Checklist that proves it is done, incl. tests}
+    validations: {required: true}
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - {label: Synthetic data only — no customer/tenant/credential/payment data, required: true}
+        - {label: Run npm test before PR, required: true}

@@ -1,0 +1,12 @@
+name: Feature request
+description: Suggest a capability (labelled live / in development / coming soon honestly)
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Landlord problem, description: What hurts today?}
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposal}

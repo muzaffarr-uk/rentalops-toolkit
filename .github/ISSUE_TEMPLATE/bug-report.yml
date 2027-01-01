@@ -1,0 +1,12 @@
+name: Bug report
+description: Something broken in library or demo
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes: {label: Steps to reproduce (synthetic data only)}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Expected vs actual}
