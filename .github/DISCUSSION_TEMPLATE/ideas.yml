@@ -1,0 +1,7 @@
+title: "[Idea] "
+labels: ["discussion"]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: Your idea, description: What should RentalOps do next, and why?}
+    validations: {required: true}
