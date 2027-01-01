@@ -4,6 +4,13 @@ Open-source property-operations utilities for small landlords and rental operato
 
 [![CI](https://github.com/muzaffarr-uk/rentalops-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/muzaffarr-uk/rentalops-toolkit/actions/workflows/ci.yml)
 
+## Live demo
+
+**Try it in your browser:** https://muzaffarr-uk.github.io/rentalops-toolkit/
+— arrears calculator, lease end date, expense reconciliation and CSV
+validation, in English, Russian and Uzbek. Synthetic data only; everything
+runs locally in the page.
+
 ## Features
 
 - Rent arrears calculation, with arrears ageing buckets (current / 1–30 / 31–60 / 61+ days)
@@ -41,7 +48,7 @@ Not yet published to npm — clone the repository to use it.
 
 ## Roadmap
 
-- v0.3: browser demo, more spreadsheet import templates, API docs
+- v0.4: more spreadsheet import templates, API docs, RU/UZ guides
 - v1.0: stable schemas, migration guide, security review
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
