@@ -1,1 +1,45 @@
-{"description":"Open-source property operations utilities for small landlords and rental operators","engines":{"node":">=20"},"license":"Apache-2.0","name":"rentalops-toolkit","scripts":{"test":"node --test"},"type":"module","version":"0.1.0"}
+{
+  "name": "rentalops-toolkit",
+  "version": "0.2.0",
+  "description": "Open-source property operations utilities for small landlords and rental operators",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "templates",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "rental",
+    "landlord",
+    "property-management",
+    "arrears",
+    "lease",
+    "csv",
+    "petty-cash",
+    "uzbek",
+    "russian"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muzaffarr-uk/rentalops-toolkit.git"
+  },
+  "homepage": "https://github.com/muzaffarr-uk/rentalops-toolkit",
+  "bugs": {
+    "url": "https://github.com/muzaffarr-uk/rentalops-toolkit/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js"
+  }
+}
