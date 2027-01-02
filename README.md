@@ -117,12 +117,16 @@ npm run demo   # synthetic worked example
 ```
 
 ```js
-import { calculateArrears, leaseEndDate, reconcileExpenses } from './src/index.js';
+import { calculateArrears, formatMoney, leaseEndDate, reconcileExpenses } from './src/index.js';
 
 calculateArrears([{ amount: 1200 }, { amount: 1200 }], [{ amount: 1800 }]);
 // { charged: 2400, paid: 1800, arrears: 600, credit: 0 }
 
 leaseEndDate('2027-01-01', 12); // '2027-12-31'
+
+formatMoney(1200, 'GBP', 'en-GB');    // '£1,200.00'
+formatMoney(1200, 'EUR', 'en-GB');    // '€1,200.00'
+formatMoney(1500000, 'UZS', 'en-GB'); // 'UZS\u00a01,500,000.00'
 
 reconcileExpenses(
   [{ date: '2027-01-02', category: 'Repairs', amount: 45.50 }],
