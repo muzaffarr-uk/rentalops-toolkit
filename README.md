@@ -44,6 +44,10 @@ testimonials or revenue claims.
 
 
 - Rent arrears calculation, with arrears ageing buckets (current / 1–30 / 31–60 / 61+ days)
+- Recurring rent schedules: dated monthly charges, due-day clamping
+  for short months, optional pro-rated first month
+- Part-payment allocation: payments cover the oldest charge first,
+  with paid / part-paid / unpaid status per month and overpayment credit
 - Lease end-date calculation
 - Payment-row and payment-CSV validation with row-level errors
 - Expense / petty-cash reconciliation with per-category totals
@@ -64,8 +68,7 @@ testimonials or revenue claims.
 
 ### 🚧 In development
 - Properties, units, tenancies and tenant records
-- Recurring rent schedules, deposits, fees and invoicing with
-  part-payment allocation
+- Deposits, fees and invoicing on top of the live rent schedules
 - Live Open Banking sync via a regulated provider (consent at your
   bank; never bank passwords) — demo connection today is simulated
 - Live FX-rate feeds for wallet totals and transfers
@@ -87,7 +90,7 @@ testimonials or revenue claims.
 
 ## Workflow
 
-1. **Charge** — rent schedules *(in development; calculator live)*
+1. **Charge** — rent schedules with pro-rating *(live)*
 2. **Collect** — cash / bank transfer / card into the right wallet *(live)*
 3. **Allocate** — part-payments, arrears ageing, credit *(live)*
 4. **Transfer** — cross-wallet/currency with FX and fees *(live)*
@@ -138,12 +141,14 @@ Not yet published to npm — clone the repository to use it.
 
 ## Roadmap
 
-- **v0.6 (live):** community/discoverability — SEO/OG, social preview, issue/discussion templates, launch kit
+- **v0.7 (live):** rent schedules + part-payment allocation,
+  Dependabot/CodeQL security automation, RU/UZ guides, metrics page
+- **v0.6:** community/discoverability — SEO/OG, social preview, issue/discussion templates, launch kit
 - **v0.5:** money core — arrears, wallets, transfers,
   reconciliation, CSV import, EN/RU/UZ marketing demo with previews
 - **In development:** platform layer — properties/tenants, rent
   schedules, accounts & sync, live FX, Open Banking, reports/exports,
-  dashboard, API docs, RU/UZ guides
+  dashboard, API docs
 - **Coming soon:** operator suite — mobile/tenant portal, reminders,
   maintenance, e-sign, AI insights, integrations, teams, white label
 - **v1.0:** stable schemas, migration guide, security review
@@ -158,5 +163,8 @@ track cash vs bank rent today? 🐛 **Good first issues** are labelled
 and scoped for first-time contributors, RU/UZ reviewers especially
 welcome. See [community growth plan](docs/community-growth.md) and
 [launch copy](docs/launch-copy.md).
+
+Guides: [Русский](docs/guide-ru.md) · [O'zbekcha](docs/guide-uz.md) ·
+[Metrics](docs/metrics.md) (real counts only).
 
 Maintained by Scale / Rental ERP. Commercial Rental ERP remains separate.

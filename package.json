@@ -1,6 +1,6 @@
 {
   "name": "rentalops-toolkit",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Rental operations command centre: arrears intelligence, multi-currency wallets, transfers and reconciliation for landlords (EN/RU/UZ)",
   "type": "module",
   "license": "Apache-2.0",
@@ -35,7 +35,9 @@
     "proptech",
     "open-source",
     "uzbekistan",
-    "rental-erp"
+    "rental-erp",
+    "rent-schedule",
+    "payment-allocation"
   ],
   "repository": {
     "type": "git",
