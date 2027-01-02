@@ -117,3 +117,5 @@ export {
   filterMovements, parseBankStatementCsv, importMovements,
   simulateBankConnection,
 } from './wallets.js';
+
+export { generateRentSchedule, allocatePayments } from './schedule.js';
