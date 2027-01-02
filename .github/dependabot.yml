@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # The toolkit has zero runtime dependencies; keep the GitHub Actions
+  # used by CI/CodeQL current instead.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "github-actions"
