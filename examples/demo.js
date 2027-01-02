@@ -23,3 +23,15 @@ import { generateRentSchedule, allocatePayments } from '../src/index.js';
 const schedule = generateRentSchedule({ startDate: '2027-02-15', months: 3, monthlyRent: 1200, prorateFirstMonth: true });
 console.log('Rent schedule total:', schedule.totalCharged, 'first charge:', schedule.charges[0]);
 console.log('Allocation:', allocatePayments(schedule.charges, [{ amount: 1000 }]).allocations.map((a) => a.status));
+
+import { assessDeposit, englandDepositCap } from '../src/index.js';
+const cap = englandDepositCap(1200);
+const deposit = assessDeposit({
+  depositAmount: cap.maxDeposit,
+  arrears: 600,
+  deductions: [
+    { category: 'cleaning', description: 'End-of-tenancy clean', amount: 180, evidence: true },
+    { category: 'keys', description: 'Replacement fob', amount: 45.50, evidence: true },
+  ],
+});
+console.log('England deposit cap (GBP 1,200/mo):', cap.maxDeposit, 'refund due:', deposit.refundDue);
