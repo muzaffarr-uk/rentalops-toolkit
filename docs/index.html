@@ -181,10 +181,10 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 <h2 data-i="arrearsT">💷 Rent arrears</h2>
 <p class="sub" data-i="arrearsS">What a tenant owes after part-payments, with ageing buckets.</p>
 <div class="row">
-<div><label data-i="rent">Monthly rent (£)</label><input id="rent" type="number" value="1200" min="0"></div>
-<div><label data-i="months">Months charged</label><input id="months" type="number" value="3" min="1" max="24"></div>
+<div><label data-i="rent">Monthly rent (£)</label><input id="rent" type="number" value="1200" min="0" aria-label="Monthly rent"></div>
+<div><label data-i="months">Months charged</label><input id="months" type="number" value="3" min="1" max="24" aria-label="Months charged"></div>
 </div>
-<label data-i="paid">Total paid so far (£)</label><input id="paid" type="number" value="2450" min="0">
+<label data-i="paid">Total paid so far (£)</label><input id="paid" type="number" value="2450" min="0" aria-label="Total paid so far">
 <div class="result">
 <div class="barlbl"><span data-i="arrears">Arrears</span><span id="arrPct"></span></div>
 <div class="big bad" id="arrearsOut">—</div>
@@ -198,8 +198,8 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 <section class="card">
 <h2 data-i="leaseT">📅 Lease end date</h2>
 <p class="sub" data-i="leaseS">End date for a fixed-term tenancy, plus days remaining.</p>
-<label data-i="start">Lease start</label><input id="start" type="date" value="2027-01-01">
-<label data-i="term">Term (months)</label><input id="term" type="number" value="12" min="1" max="60">
+<label data-i="start">Lease start</label><input id="start" type="date" value="2027-01-01" aria-label="Lease start date">
+<label data-i="term">Term (months)</label><input id="term" type="number" value="12" min="1" max="60" aria-label="Lease term in months">
 <div class="result">
 <div class="barlbl"><span data-i="leaseEnd">Lease end</span></div>
 <div class="big" id="leaseOut">—</div>
@@ -212,7 +212,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 <section class="card">
 <h2 data-i="expT">🧾 Expense reconciliation</h2>
 <p class="sub" data-i="expS">Petty-cash in/out against an opening balance, by category. Negative = top-up/refund in.</p>
-<label data-i="opening">Opening balance (£)</label><input id="opening" type="number" value="200">
+<label data-i="opening">Opening balance (£)</label><input id="opening" type="number" value="200" aria-label="Opening balance">
 <div id="expRows"></div>
 <button class="act" id="addExp" data-i="addRow">+ Add expense</button>
 <div class="result">
@@ -227,7 +227,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 <section class="card">
 <h2 data-i="csvT">✅ Payment CSV validation</h2>
 <p class="sub" data-i="csvS">Paste a payments CSV (date,tenant,amount). Bad rows are reported by row number — never guessed. One row below is broken on purpose.</p>
-<textarea id="csv">date,tenant,amount
+<textarea id="csv" aria-label="Payments CSV">date,tenant,amount
 2027-01-03,Demo Tenant A,1200
 2027-02-03,Demo Tenant A,1200
 not-a-date,Demo Tenant B,-50
@@ -242,12 +242,12 @@ not-a-date,Demo Tenant B,-50
 
 <div class="row3">
 <div><label data-w="base">Base currency (totals)</label>
-<select id="baseCur"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
+<select id="baseCur" aria-label="Base currency"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
 <div><label data-w="fxNote">Demo FX: units per £1 (editable)</label>
 <div class="fxrow">
-<span>$<input id="fxUSD" type="number" step="0.01" value="1.27"></span>
-<span>€<input id="fxEUR" type="number" step="0.01" value="1.17"></span>
-<span>so‘m<input id="fxUZS" type="number" step="10" value="16200"></span>
+<span>$<input id="fxUSD" type="number" step="0.01" value="1.27" aria-label="USD FX rate"></span>
+<span>€<input id="fxEUR" type="number" step="0.01" value="1.17" aria-label="EUR FX rate"></span>
+<span>so‘m<input id="fxUZS" type="number" step="10" value="16200" aria-label="UZS FX rate"></span>
 </div></div>
 <div><label data-w="total">Total, all wallets</label><div class="big" id="walletTotal">—</div></div>
 </div>
@@ -257,43 +257,43 @@ not-a-date,Demo Tenant B,-50
 <div class="row3 forms">
 <form id="addWalletForm" class="mini">
 <h3 data-w="addWallet">➕ Add wallet</h3>
-<label data-w="wName">Name</label><input id="nwName" required placeholder="Demo EUR Bank">
+<label data-w="wName">Name</label><input id="nwName" required placeholder="Demo EUR Bank" aria-label="Wallet name">
 <div class="row">
-<div><label data-w="wType">Type</label><select id="nwType"><option value="bank">Bank</option><option value="cash">Cash</option><option value="card">Card</option><option value="ewallet">E-wallet</option><option value="other">Other</option></select></div>
-<div><label data-w="wCur">Currency</label><select id="nwCur"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
+<div><label data-w="wType">Type</label><select id="nwType" aria-label="Wallet type"><option value="bank">Bank</option><option value="cash">Cash</option><option value="card">Card</option><option value="ewallet">E-wallet</option><option value="other">Other</option></select></div>
+<div><label data-w="wCur">Currency</label><select id="nwCur" aria-label="Wallet currency"><option>GBP</option><option>USD</option><option>EUR</option><option>UZS</option></select></div>
 </div>
-<label data-w="openingBal">Opening balance</label><input id="nwOpening" type="number" step="0.01" value="0">
+<label data-w="openingBal">Opening balance</label><input id="nwOpening" type="number" step="0.01" value="0" aria-label="Wallet opening balance">
 <button class="act" type="submit" data-w="addWalletBtn">Add wallet</button>
 </form>
 
 <form id="addMovForm" class="mini">
 <h3 data-w="addMov">🧾 Income / expense</h3>
-<label data-w="wallet">Wallet</label><select id="mvWallet"></select>
+<label data-w="wallet">Wallet</label><select id="mvWallet" aria-label="Movement wallet"></select>
 <div class="row">
-<div><label data-w="kind">Kind</label><select id="mvKind"><option value="income">Income</option><option value="expense">Expense</option></select></div>
-<div><label data-w="method">Payment method</label><select id="mvMethod"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
+<div><label data-w="kind">Kind</label><select id="mvKind" aria-label="Movement kind"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+<div><label data-w="method">Payment method</label><select id="mvMethod" aria-label="Payment method"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
 </div>
 <div class="row">
-<div><label data-w="amount">Amount</label><input id="mvAmount" type="number" step="0.01" min="0" value="100" required></div>
-<div><label data-w="date">Date</label><input id="mvDate" type="date" value="2027-01-16"></div>
+<div><label data-w="amount">Amount</label><input id="mvAmount" type="number" step="0.01" min="0" value="100" required aria-label="Movement amount"></div>
+<div><label data-w="date">Date</label><input id="mvDate" type="date" value="2027-01-16" aria-label="Movement date"></div>
 </div>
-<label data-w="desc">Description</label><input id="mvDesc" placeholder="Demo rent / repair">
+<label data-w="desc">Description</label><input id="mvDesc" placeholder="Demo rent / repair" aria-label="Movement description">
 <button class="act" type="submit" data-w="addMovBtn">Record movement</button>
 </form>
 
 <form id="transferForm" class="mini">
 <h3 data-w="transfer">🔁 Transfer between wallets</h3>
 <div class="row">
-<div><label data-w="from">From</label><select id="trFrom"></select></div>
-<div><label data-w="to">To</label><select id="trTo"></select></div>
+<div><label data-w="from">From</label><select id="trFrom" aria-label="Transfer source wallet"></select></div>
+<div><label data-w="to">To</label><select id="trTo" aria-label="Transfer destination wallet"></select></div>
 </div>
 <div class="row">
-<div><label data-w="amount">Amount (source currency)</label><input id="trAmount" type="number" step="0.01" min="0" value="100" required></div>
-<div><label data-w="fee">Fee (source currency)</label><input id="trFee" type="number" step="0.01" min="0" value="0"></div>
+<div><label data-w="amount">Amount (source currency)</label><input id="trAmount" type="number" step="0.01" min="0" value="100" required aria-label="Transfer amount"></div>
+<div><label data-w="fee">Fee (source currency)</label><input id="trFee" type="number" step="0.01" min="0" value="0" aria-label="Transfer fee"></div>
 </div>
 <div class="row">
-<div><label data-w="fxRate">FX rate (dest. per 1 source)</label><input id="trFx" type="number" step="any" min="0" value="1"></div>
-<div><label data-w="method">Payment method</label><select id="trMethod"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="other">Other</option></select></div>
+<div><label data-w="fxRate">FX rate (dest. per 1 source)</label><input id="trFx" type="number" step="any" min="0" value="1" aria-label="Transfer FX rate"></div>
+<div><label data-w="method">Payment method</label><select id="trMethod" aria-label="Transfer payment method"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option><option value="card">Card</option><option value="other">Other</option></select></div>
 </div>
 <p class="note" id="trPreview"></p>
 <button class="act" type="submit" data-w="transferBtn">Transfer</button>
@@ -303,9 +303,9 @@ not-a-date,Demo Tenant B,-50
 
 <h3 data-w="ledger">📒 Movement ledger</h3>
 <div class="row3">
-<div><label data-w="fWallet">Wallet</label><select id="fWallet"><option value="">All</option></select></div>
-<div><label data-w="fMethod">Method</label><select id="fMethod"><option value="">All</option><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
-<div><label data-w="fSearch">Search</label><input id="fSearch" placeholder="rent, repair…"></div>
+<div><label data-w="fWallet">Wallet</label><select id="fWallet" aria-label="Filter by wallet"><option value="">All</option></select></div>
+<div><label data-w="fMethod">Method</label><select id="fMethod" aria-label="Filter by payment method"><option value="">All</option><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="direct_debit">Direct debit</option><option value="other">Other</option></select></div>
+<div><label data-w="fSearch">Search</label><input id="fSearch" placeholder="rent, repair…" aria-label="Search movements"></div>
 </div>
 <div class="ledgerwrap"><table id="ledgerTable"></table></div>
 
@@ -313,13 +313,13 @@ not-a-date,Demo Tenant B,-50
 <h3 data-w="bankTitle">🏦 Online banking link (simulated)</h3>
 <p class="sub" data-w="bankSub">Demo only — no real bank login, no credentials requested, nothing is linked. A production link uses Open Banking consent at your bank via a regulated provider (TrueLayer, Plaid, GoCardless…); the app never sees your bank password.</p>
 <div class="row3">
-<div><label data-w="bankName">Bank (demo)</label><select id="bankName"><option>Demo Bank UK</option><option>Demo Bank UZ</option><option>Demo Neobank</option></select></div>
-<div><label data-w="bankWallet">Sync into wallet</label><select id="bankWallet"></select></div>
+<div><label data-w="bankName">Bank (demo)</label><select id="bankName" aria-label="Demo bank name"><option>Demo Bank UK</option><option>Demo Bank UZ</option><option>Demo Neobank</option></select></div>
+<div><label data-w="bankWallet">Sync into wallet</label><select id="bankWallet" aria-label="Wallet to sync bank statement into"></select></div>
 <div><label>&nbsp;</label><button class="act" id="connectBank" type="button" data-w="connect">Connect (simulated)</button></div>
 </div>
 <div id="bankSteps" class="result" hidden></div>
 <label data-w="stmtLabel">…or import a bank-statement CSV you exported yourself (date,description,amount)</label>
-<textarea id="stmtCsv">date,description,amount,balance
+<textarea id="stmtCsv" aria-label="Bank statement CSV">date,description,amount,balance
 2027-01-03,Demo rent January,1200.00,5450.00
 05/01/2027,Demo repair,-150.50,5299.50
 2027-01-07,Demo cleaning,-60.00,5239.50</textarea>
@@ -367,7 +367,7 @@ let expenses=[
 {date:'2027-01-15',category:'Utilities',amount:88.20}];
 function renderExpRows(){
  $('expRows').innerHTML='<table><tr><th>'+I18N[lang].cat+'</th><th>'+I18N[lang].amt+'</th></tr>'+
- expenses.map((e,i)=>'<tr><td><input data-i="'+i+'" data-f="category" value="'+e.category.replace(/"/g,'&quot;')+'" style="padding:6px 8px"></td><td><input data-i="'+i+'" data-f="amount" type="number" step="0.01" value="'+e.amount+'" style="padding:6px 8px;text-align:right"></td></tr>').join('')+'</table>';
+ expenses.map((e,i)=>'<tr><td><input data-i="'+i+'" aria-label="Expense category" data-f="category" value="'+e.category.replace(/"/g,'&quot;')+'" style="padding:6px 8px"></td><td><input data-i="'+i+'" aria-label="Expense amount" data-f="amount" type="number" step="0.01" value="'+e.amount+'" style="padding:6px 8px;text-align:right"></td></tr>').join('')+'</table>';
  document.querySelectorAll('#expRows input').forEach(inp=>inp.addEventListener('input',()=>{const i=+inp.dataset.i;expenses[i][inp.dataset.f]=inp.dataset.f==='amount'?Number(inp.value):inp.value;calc()}));
 }
 function calc(){
