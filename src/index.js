@@ -119,3 +119,8 @@ export {
 } from './wallets.js';
 
 export { generateRentSchedule, allocatePayments } from './schedule.js';
+
+export {
+  DEPOSIT_DEDUCTION_CATEGORIES, assessDeposit,
+  depositStatementCsv, englandDepositCap,
+} from './deposit.js';
