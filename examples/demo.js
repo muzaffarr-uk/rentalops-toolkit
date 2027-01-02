@@ -18,3 +18,8 @@ const transfer = transferBetweenWallets({ fromWallet: gbpBank, toWallet: usdCash
 console.log('Transfer converted:', transfer.convertedAmount, 'USD; movements:', transfer.movements.length);
 console.log('Total in GBP:', summariseWallets([gbpBank, usdCash], transfer.movements, { baseCurrency: 'GBP', fxRates: { GBP: 1, USD: 1.27 } }).totalInBase);
 console.log('Statement import:', parseBankStatementCsv('date,description,amount\n2027-01-03,Demo rent,1200', { walletId: gbpBank.id, currency: 'GBP' }).movements.length, 'movement(s)');
+
+import { generateRentSchedule, allocatePayments } from '../src/index.js';
+const schedule = generateRentSchedule({ startDate: '2027-02-15', months: 3, monthlyRent: 1200, prorateFirstMonth: true });
+console.log('Rent schedule total:', schedule.totalCharged, 'first charge:', schedule.charges[0]);
+console.log('Allocation:', allocatePayments(schedule.charges, [{ amount: 1000 }]).allocations.map((a) => a.status));
