@@ -11,6 +11,38 @@ export function leaseEndDate(startDate, months) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * Compute renewal reminder dates before a lease end date.
+ * Returns { valid, expired, endDate, reminders, error? }.
+ * Each reminder is { daysBefore, date } sorted from earliest to latest.
+ */
+export function leaseRenewalReminders(endDate, { daysBefore = [60, 30, 7], asOf } = {}) {
+  const endMs = typeof endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(endDate)
+    ? Date.parse(`${endDate}T00:00:00Z`)
+    : Number.NaN;
+  if (Number.isNaN(endMs) || new Date(endMs).toISOString().slice(0, 10) !== endDate) {
+    return { valid: false, expired: false, endDate, reminders: [], error: 'Invalid end date' };
+  }
+  const asOfMs = asOf === undefined
+    ? null
+    : (typeof asOf === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(asOf) ? Date.parse(`${asOf}T00:00:00Z`) : Number.NaN);
+  if (asOf !== undefined && (Number.isNaN(asOfMs) || new Date(asOfMs).toISOString().slice(0, 10) !== asOf)) {
+    return { valid: false, expired: false, endDate, reminders: [], error: 'Invalid asOf date' };
+  }
+  if (asOfMs !== null && endMs < asOfMs) {
+    return { valid: true, expired: true, endDate, reminders: [] };
+  }
+  const offsets = [...new Set(daysBefore.map(Number).filter(n => Number.isInteger(n) && n >= 0))].sort((a, b) => b - a);
+  const reminders = offsets
+    .map(days => {
+      const dateMs = endMs - days * 86400000;
+      return { daysBefore: days, date: new Date(dateMs).toISOString().slice(0, 10), _ms: dateMs };
+    })
+    .filter(r => asOfMs === null || r._ms >= asOfMs)
+    .map(({ daysBefore: days, date }) => ({ daysBefore: days, date }));
+  return { valid: true, expired: false, endDate, reminders };
+}
+
 export function validatePaymentRows(rows) {
   const errors = [];
   rows.forEach((row, i) => {
