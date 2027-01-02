@@ -6,6 +6,7 @@ it stays small until real people change it.
 
 | Date (UTC) | Commits | Releases | Stars | Forks | Tests | Notes |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 2027-01-02 | 34 | 7 | 0 | 3 | 35 | v0.8.0: deposit assessment, statement CSV, England cap check. Counts observed before this release; npm not yet published. |
 | 2027-01-02 | 33 | 6 | 0 | 3 | 27 | v0.7.0: rent schedules, payment allocation, Dependabot/CodeQL, RU/UZ guides. npm not yet published, so no download count exists. |
 
 How to read this:
