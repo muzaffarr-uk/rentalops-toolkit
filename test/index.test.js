@@ -56,3 +56,31 @@ test('formatMoney uses currency and locale', () => {
   assert.equal(formatMoney(1200, 'GBP', 'en-GB'), '£1,200.00');
   assert.match(formatMoney(1200, 'USD', 'en-US'), /\$1,200\.00/);
 });
+
+import { leaseRenewalReminders } from '../src/index.js';
+
+test('leaseRenewalReminders returns sorted reminder dates', () => {
+  const result = leaseRenewalReminders('2027-12-31');
+  assert.deepEqual(result, {
+    valid: true,
+    expired: false,
+    endDate: '2027-12-31',
+    reminders: [
+      { daysBefore: 60, date: '2027-11-01' },
+      { daysBefore: 30, date: '2027-12-01' },
+      { daysBefore: 7, date: '2027-12-24' },
+    ],
+  });
+});
+
+test('leaseRenewalReminders handles already-expired and invalid dates', () => {
+  const expired = leaseRenewalReminders('2027-01-01', { asOf: '2027-02-01' });
+  assert.equal(expired.valid, true);
+  assert.equal(expired.expired, true);
+  assert.deepEqual(expired.reminders, []);
+
+  const invalid = leaseRenewalReminders('2027-02-30');
+  assert.equal(invalid.valid, false);
+  assert.equal(invalid.expired, false);
+  assert.deepEqual(invalid.reminders, []);
+});
