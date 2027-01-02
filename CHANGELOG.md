@@ -3,6 +3,20 @@
 All notable changes to RentalOps Toolkit are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.8.0] - 2027-01-02
+### Added
+- Deposit assessment (`src/deposit.js`): `assessDeposit` itemises
+  deductions by fixed category (rent arrears deducted first), reports
+  invalid rows instead of guessing, warns on deductions with no
+  evidence recorded, and splits the outcome into refund due vs
+  shortfall beyond the deposit — the refund never goes negative.
+- `depositStatementCsv` statement export and
+  `templates/deposit-deductions.csv` input template (synthetic rows).
+- `englandDepositCap` helper: 5 weeks' rent under £50,000 annual rent,
+  6 weeks at/above (England only, not legal advice).
+- Guide `docs/deposit-guide.md` (EN with RU/UZ summaries).
+- Tests: 35 (was 27).
+
 ## [0.7.0] - 2027-01-02
 ### Added
 - Rent schedules (`src/schedule.js`): `generateRentSchedule` turns a

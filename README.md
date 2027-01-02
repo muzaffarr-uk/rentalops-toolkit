@@ -49,6 +49,9 @@ testimonials or revenue claims.
 - Part-payment allocation: payments cover the oldest charge first,
   with paid / part-paid / unpaid status per month and overpayment credit
 - Lease end-date calculation
+- Deposit assessment: itemised deductions (arrears first), evidence
+  warnings, refund due / shortfall, statement CSV and an England
+  deposit-cap check ([guide](docs/deposit-guide.md))
 - Payment-row and payment-CSV validation with row-level errors
 - Expense / petty-cash reconciliation with per-category totals
   ([guide](docs/expense-reconciliation.md))
@@ -68,7 +71,7 @@ testimonials or revenue claims.
 
 ### 🚧 In development
 - Properties, units, tenancies and tenant records
-- Deposits, fees and invoicing on top of the live rent schedules
+- Fees and invoicing on top of the live rent schedules and deposits
 - Live Open Banking sync via a regulated provider (consent at your
   bank; never bank passwords) — demo connection today is simulated
 - Live FX-rate feeds for wallet totals and transfers
@@ -141,7 +144,9 @@ Not yet published to npm — clone the repository to use it.
 
 ## Roadmap
 
-- **v0.7 (live):** rent schedules + part-payment allocation,
+- **v0.8 (live):** deposit assessment — itemised deductions, evidence
+  warnings, refund/shortfall, statement CSV, England cap check
+- **v0.7:** rent schedules + part-payment allocation,
   Dependabot/CodeQL security automation, RU/UZ guides, metrics page
 - **v0.6:** community/discoverability — SEO/OG, social preview, issue/discussion templates, launch kit
 - **v0.5:** money core — arrears, wallets, transfers,
