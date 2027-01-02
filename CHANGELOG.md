@@ -3,6 +3,22 @@
 All notable changes to RentalOps Toolkit are documented here.
 Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.7.0] - 2027-01-02
+### Added
+- Rent schedules (`src/schedule.js`): `generateRentSchedule` turns a
+  start date, term and monthly rent into dated charges — due-day
+  clamping for short months (31st → 28 Feb), optional pro-rated first
+  month, invalid input reported instead of guessed.
+- Part-payment allocation: `allocatePayments` applies payments to the
+  oldest charge first with per-charge paid / part-paid / unpaid status,
+  arrears and overpayment credit.
+- Security automation: Dependabot (weekly GitHub Actions updates) and
+  a CodeQL workflow (push, pull request, weekly scan).
+- Russian and Uzbek quickstart guides (`docs/guide-ru.md`,
+  `docs/guide-uz.md`) and an honest metrics snapshot
+  (`docs/metrics.md`) — real counts only, no manufactured activity.
+- Tests: 27 (was 21).
+
 ## [0.6.0] - 2027-01-01
 ### Added
 - Community growth kit: `docs/community-growth.md` (legitimate-only
