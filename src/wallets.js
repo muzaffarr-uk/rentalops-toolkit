@@ -201,7 +201,7 @@ export function filterMovements(movements = [], { walletId, type, method, curren
   });
 }
 
-function splitCsvLine(line) {
+function splitCsvLine(line, delimiter) {
   const out = [];
   let cur = '';
   let quoted = false;
@@ -212,7 +212,7 @@ function splitCsvLine(line) {
       else if (ch === '"') quoted = false;
       else cur += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ',') { out.push(cur); cur = ''; }
+    else if (ch === delimiter) { out.push(cur); cur = ''; }
     else cur += ch;
   }
   out.push(cur);
@@ -248,7 +248,12 @@ export function parseBankStatementCsv(text, { walletId, currency = 'GBP', method
   if (lines.length < 2) {
     return { valid: false, errors: [{ row: 0, field: 'csv', message: 'Statement CSV needs a header row and at least one data row' }], movements };
   }
-  const headers = splitCsvLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, '_'));
+  // Count separators outside quoted fields in the header. Prefer commas on ties.
+  const commaHeaders = splitCsvLine(lines[0], ',');
+  const semicolonHeaders = splitCsvLine(lines[0], ';');
+  const delimiter = semicolonHeaders.length > commaHeaders.length ? ';' : ',';
+  const headers = (delimiter === ';' ? semicolonHeaders : commaHeaders)
+    .map(h => h.toLowerCase().replace(/\s+/g, '_'));
   const col = (...names) => headers.findIndex(h => names.includes(h));
   const iDate = col('date', 'transaction_date', 'posted_date');
   const iDesc = col('description', 'details', 'narrative', 'memo');
@@ -263,7 +268,7 @@ export function parseBankStatementCsv(text, { walletId, currency = 'GBP', method
 
   lines.slice(1).forEach((line, idx) => {
     const rowNo = idx + 2;
-    const cells = splitCsvLine(line);
+    const cells = splitCsvLine(line, delimiter);
     const date = parseStatementDate(cells[iDate]);
     if (!date) { errors.push({ row: rowNo, field: 'date', message: 'Invalid date' }); return; }
     let signed = null;
